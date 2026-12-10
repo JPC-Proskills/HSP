@@ -1,4 +1,6 @@
-# Sổ Lặng
+# Lowkeys
+
+*(trước đây tên là Sổ Lặng)*
 
 Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**, **nhạy cảm cao (HSP)** và **yêu sách**.
 Đây là một web app cài được lên điện thoại (PWA), giao diện theo Material 3 và **chạy được khi không có mạng**. Dữ liệu chỉ lưu trên máy của bạn.
@@ -17,11 +19,13 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 
 ### Dữ liệu
 - Mọi ghi chép được lưu trong bộ nhớ của trình duyệt hoặc ứng dụng trên máy. Không có máy chủ, không đồng bộ.
+- Đổi tên thành Lowkeys không làm mất dữ liệu: app vẫn dùng khoá lưu trữ cũ, và tệp sao lưu của Sổ Lặng vẫn khôi phục được.
 - App xin trình duyệt giữ dữ liệu bền vững, nhưng bạn vẫn nên vào **Cài đặt → Sao lưu** thỉnh thoảng để tải về tệp `.json`. Khi đổi máy, dùng **Cài đặt → Khôi phục** để nạp lại tệp đó.
 - Xoá dữ liệu trang web của trình duyệt, hoặc gỡ app, sẽ làm mất ghi chép chưa sao lưu.
 
 ### Trải nghiệm như app thật
-- Thanh điều hướng nổi theo Material 3, gồm bốn mục: Hôm nay, Lắng, Suy ngẫm và Sổ. Thanh tự ẩn khi cuộn xuống.
+- Thanh điều hướng nổi theo Material 3, gồm bốn mục: Hôm nay, Lắng, Suy ngẫm và Sổ. Thanh thấp, hơi trong để thấy lớp mờ phía dưới, và tự ẩn khi cuộn xuống.
+- Màu thanh trạng thái đổi theo giao diện đang chọn (Mực tím, Sương xanh, Editorial; sáng hoặc tối). Màu khi mở app từ màn hình chính là nền giấy của Editorial. Trên iPhone, thanh trạng thái của app đã cài có thể giữ màu mặc định của iOS.
 - Mỗi màn hình là một hoạt động. Nút Back của điện thoại quay lại màn hình trước, và cũng đóng bảng hoặc hộp thoại đang mở.
 - Tắt kéo xuống để tải lại trang, tắt chọn chữ và tắt menu nhấn giữ (vẫn gõ được trong ô nhập). Màn hình được giữ sáng khi đang thở hoặc đếm một phút.
 - Font chữ: Nunito cho tiêu đề, Be Vietnam Pro cho nội dung, Lora cho trang viết và trích dẫn. Font được đóng gói sẵn để dùng khi offline.
@@ -31,8 +35,8 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | Tệp | Vai trò |
 |---|---|
 | `index.html` | Khung ứng dụng |
-| `app.css` | Giao diện Material 3 với ba bảng màu (Mực tím `#5b4bb0`, Sương xanh `#4f6f9f`, Editorial giấy ấm), mỗi bảng có sáng và tối; hiệu ứng chuyển cảnh |
-| `app.js` | Toàn bộ logic: điều hướng, các màn hình, mô phỏng, âm thanh, lưu trữ |
+| `app.css` | Giao diện Material 3 với ba bảng màu (Mực tím `#5b4bb0`, Sương xanh `#4f6f9f`, Editorial giấy ấm với nâu trầm và xanh xô thơm), mỗi bảng có sáng và tối; hiệu ứng chuyển cảnh |
+| `app.js` | Toàn bộ logic: điều hướng, các màn hình, mô phỏng, lưu trữ. Âm thanh nền được tổng hợp bằng WebAudio ngay trên máy (mưa, sóng, bếp củi, đêm vườn, tiếng nâu, chuông chùa xa), không cần tệp âm thanh |
 | `content.js` | Nội dung song ngữ Việt và Anh: câu hỏi, bài kệ, sáu chiếc nón, ống kính, nguồn gốc từng công cụ |
 | `quotes.js` | Trích dẫn theo từng cuốn sách, bản gốc tiếng Anh kèm bản dịch, ghi rõ nguyên văn hay diễn ý |
 | `sw.js` | Service worker, lưu đệm để chạy offline |
@@ -40,13 +44,23 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | `icons/` | Icon launcher (thường và maskable), icon cho iOS, favicon |
 | `fonts/` | Nunito, Lora, Be Vietnam Pro, Newsreader (latin và tiếng Việt) |
 
-Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `so-lang-v2.0.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
+Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v3.1.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 3.1
+
+- **Bầu trời.** Mỗi đám mây là một suy nghĩ; gõ để đặt tên cho nó, chạm để nó tan. Khi mây tan hết, bầu trời trong và nắng (hoặc trăng sao khi tối) hiện ra. Tâm trống không phải là không có gì, mà là bầu trời vẫn luôn ở đó. Thỉnh thoảng một đám mây lạc sẽ quay lại, và điều đó cũng bình thường.
+- **Vườn cát.** Kéo ngón tay để cào những đường cát kiểu vườn thiền, có tiếng cát sột soạt theo tốc độ tay. Đặt hoặc nhấc tối đa bảy viên đá, mỗi viên có vòng sóng cát quanh nó. Không có gì cần hoàn thành.
+- **Thiền sỏi.** Bốn viên sỏi: hoa, núi, nước tĩnh, không gian. Mỗi viên là ba hơi thở cùng một hình ảnh, rồi viên sỏi được chuyển sang bát bên phải.
+- **Trà chậm.** Chọn trà xanh, trà sen hoặc trà gừng. Rót nước, chờ trà ngấm (màu trà đậm dần, hơi nước bốc lên), rồi chạm vào tách để uống từng ngụm, mỗi ngụm một lời nhắc.
+- **Lowkey moves.** Tự thêm những việc nhỏ giúp bạn nạp lại năng lượng, theo ngày hoặc theo tuần (ví dụ "đi bộ một mình, 3 lần mỗi tuần"). Đánh dấu ngay ở màn hình Hôm nay. Bảng đo nhẹ: bảy chấm của tuần, số tuần đủ nhịp trong sáu tuần gần đây, và lưới bốn tuần càng đậm khi ngày đó bạn chăm sóc mình nhiều hơn.
+- **Âm thanh nền tự nhiên hơn:** mưa có giọt to nhỏ khác nhau, sóng biển không đều nhịp, bếp củi có tiếng nổ lách tách, đêm vườn có gió và dế, chuông chùa vọng từ xa.
+- **Editorial trầm hơn:** bỏ màu hồng nổi, dùng nâu đất, giấy ngà và xanh xô thơm.
+
 ## Hướng đi
 
-Sổ Lặng không đo năng suất. Ứng dụng giúp giữ cân bằng ở ba trục:
+Lowkeys không đo năng suất. Ứng dụng giúp giữ cân bằng ở ba trục:
 
 | Trục cân bằng | Tác giả nền tảng | Câu hỏi mỗi ngày |
 |---|---|---|
@@ -56,7 +70,7 @@ Sổ Lặng không đo năng suất. Ứng dụng giúp giữ cân bằng ở ba
 
 Ba nguyên tắc thiết kế:
 - **Đủ.** Không ô nào bắt buộc. Một dòng cũng là một ngày trọn vẹn.
-- **Chậm.** Không có chuỗi ngày, huy hiệu hay thông báo đẩy. Đây là điều Rosa phê phán ở xã hội tăng tốc.
+- **Chậm.** Không huy hiệu, không bảng xếp hạng, không thông báo đẩy. Đây là điều Rosa phê phán ở xã hội tăng tốc. Bảng đo của Lowkey moves chỉ để nhìn lại nhẹ nhàng: không có ô nào là "trượt".
 - **Riêng.** Trang viết chỉ thuộc về bạn.
 
 ## Từ tư tưởng đến công cụ
@@ -66,7 +80,7 @@ Ba nguyên tắc thiết kế:
 | **Spencer Johnson**, *One Minute for Yourself* | Chăm mình trước thì mới có sức chăm người. Nhiều lần trong ngày, dừng một phút để xem hành động có khớp với điều mình thật sự muốn không. | **Một phút cho mình**: đếm ngược 60 giây với ba câu hỏi, mục tiêu ba lần mỗi ngày. |
 | **Tal Ben-Shahar**, *Happier* | Hạnh phúc = niềm vui (lợi ích bây giờ) + ý nghĩa (lợi ích về sau). Bốn kiểu "bánh hamburger": hưởng thụ, chạy đua, buông xuôi, hạnh phúc. Biết ơn và *cho phép mình được là con người*. | **Bánh hamburger** (ma trận 2×2 cho các hoạt động), **Ba điều biết ơn**, **Hôm nay mình cho phép mình cảm thấy…** |
 | **Ayya Khema**, *Being Nobody, Going Nowhere* | Buông xả cái tôi và sự bám giữ. Tâm từ (mettā) lan dần từ mình ra muôn loài. | **Thiền tâm từ** năm vòng, **Điều mình buông xuống tối nay**. |
-| **Thích Nhất Hạnh**, *An lạc từng bước chân* | Hơi thở chánh niệm, chuông chánh niệm, bài kệ. | **Hơi thở chánh niệm** (vào 4 nhịp, ra 6 nhịp, theo kệ "Thở vào, tâm tĩnh lặng…"), **Chuông chánh niệm** reo theo khoảng thời gian bạn chọn. |
+| **Thích Nhất Hạnh**, *An lạc từng bước chân* | Hơi thở chánh niệm, chuông chánh niệm, bài kệ. Thiền sỏi: hoa, núi, nước tĩnh, không gian. Thiền trà: uống trà như thể trái đất xoay quanh chén trà. Tâm như bầu trời, suy nghĩ như mây. | **Hơi thở chánh niệm** (vào 4 nhịp, ra 6 nhịp, theo kệ "Thở vào, tâm tĩnh lặng…"), **Chuông chánh niệm**, **Thiền sỏi**, **Trà chậm**, **Bầu trời**. |
 | **Hartmut Rosa**, *Resonance* | Đời sống tốt là đời sống có cộng hưởng với thế giới, theo ba trục: ngang (con người), chéo (đồ vật, công việc, sách), dọc (thiên nhiên, nghệ thuật, điều thiêng liêng). Cộng hưởng không thể ép buộc. | **Cộng hưởng**: ghi khoảnh khắc theo trục. **Mặt hồ hôm nay**: hình minh hoạ chính của app. |
 | **Elaine Aron**, *The Highly Sensitive Person* | Khoảng 15–20% người có hệ thần kinh nhạy cảm cao (DOES: xử lý sâu, dễ quá tải, cảm xúc mạnh, nhận ra điều tinh tế). Mỗi người có một mức kích thích tối ưu, và thời gian nghỉ là nhu cầu. | **Bàn trộn giác quan** (năm thanh: ánh sáng, âm thanh, con người, màn hình, việc dở), **Thời gian lặng**, **SOS hạ nhiệt** (thở, đếm 5-4-3-2-1, hộp xoa dịu), **Âm thanh che chắn**. |
 | **Ilse Sand**, *Highly Sensitive People in an Insensitive World* | Người nhạy cảm hay đặt chuẩn quá cao, ôm trách nhiệm và khó nói không. Biết giới hạn, lên kế hoạch nghỉ và nói thẳng nhu cầu. | **Năng lượng xã hội**: ngân sách điểm cho các cuộc gặp mỗi ngày, cùng mẫu **câu nói không nhẹ nhàng** để chép. |
@@ -96,8 +110,11 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 
 Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện lại khi cuộn lên.
 
-- **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu), mặt hồ với nút **Quá tải?**, sáu ô hoạt động: Viết, Kích thích (bàn trộn), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
-- **Lắng:** SOS hạ nhiệt, Bình lắng, Hơi thở (bốn nhịp, vòng tròn phẳng), Một phút cho mình, Âm thanh che chắn, Chuông chánh niệm, Thiền tâm từ.
+- **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu), mặt hồ với nút **Quá tải?**, thẻ **Lowkey moves** để đánh dấu nhanh, sáu ô hoạt động: Viết, Kích thích (bàn trộn), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
+- **Lắng**, chia ba nhóm:
+  - *Khi quá tải:* SOS hạ nhiệt, Bình lắng, Bầu trời.
+  - *Thở và có mặt:* Hơi thở (bốn nhịp, vòng tròn phẳng), Thiền sỏi, Một phút cho mình, Trà chậm, Thiền tâm từ.
+  - *Không gian lặng:* Vườn cát, Âm thanh che chắn, Chuông chánh niệm.
 - **Suy ngẫm:** Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn, cùng các phong bì đang chờ và các buổi gần đây.
 - **Sổ:** hai phần **Nhật ký** (lịch tháng, xem lại từng ngày, bảy ngày qua) và **Tủ sách** (phiên đọc có tiếng mưa, trích dẫn song ngữ của từng cuốn, câu ở lại của bạn).
 - Mỗi công cụ có nút ⓘ giải thích vì sao có công cụ đó.
@@ -105,7 +122,7 @@ Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện 
 
 ### Về trích dẫn
 
-Mỗi câu ghi rõ **Nguyên văn** (lời văn đã được đối chiếu với từ hai nguồn trở lên) hay **Diễn ý** (ý của tác giả, diễn đạt lại). Bản tiếng Việt do Sổ Lặng dịch. Khi chuyển giao diện sang tiếng Anh, chỉ còn bản gốc.
+Mỗi câu ghi rõ **Nguyên văn** (lời văn đã được đối chiếu với từ hai nguồn trở lên) hay **Diễn ý** (ý của tác giả, diễn đạt lại). Bản tiếng Việt do Lowkeys dịch. Khi chuyển giao diện sang tiếng Anh, chỉ còn bản gốc.
 
 ## Hướng phát triển tiếp
 
