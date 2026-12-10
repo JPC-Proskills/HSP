@@ -1,7 +1,7 @@
 /* Sổ Lặng service worker: offline-first, refreshes files in the background */
-const CACHE='so-lang-v2.0.0';
+const CACHE='so-lang-v3.0.0';
 const ASSETS=[
-  './','index.html','app.css','app.js','manifest.webmanifest','fonts/fonts.css',
+  './','index.html','app.css','app.js','content.js','quotes.js','manifest.webmanifest','fonts/fonts.css',
   'icons/icon.svg','icons/icon-192.png','icons/icon-512.png','icons/maskable-192.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png',
   'fonts/be-vietnam-pro-latin-400-normal.woff2',
   'fonts/be-vietnam-pro-latin-500-normal.woff2',
@@ -18,6 +18,12 @@ const ASSETS=[
   'fonts/lora-latin-wght-normal.woff2',
   'fonts/lora-vietnamese-wght-italic.woff2',
   'fonts/lora-vietnamese-wght-normal.woff2',
+  'fonts/newsreader-latin-ext-wght-italic.woff2',
+  'fonts/newsreader-latin-ext-wght-normal.woff2',
+  'fonts/newsreader-latin-wght-italic.woff2',
+  'fonts/newsreader-latin-wght-normal.woff2',
+  'fonts/newsreader-vietnamese-wght-italic.woff2',
+  'fonts/newsreader-vietnamese-wght-normal.woff2',
   'fonts/nunito-latin-ext-wght-normal.woff2',
   'fonts/nunito-latin-wght-normal.woff2',
   'fonts/nunito-vietnamese-wght-normal.woff2',
