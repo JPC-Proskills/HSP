@@ -1,5 +1,5 @@
 /* Trích dẫn theo sách. st:'v' = nguyên văn (đã đối chiếu từ hai nguồn trở lên), st:'p' = diễn ý.
-   Bản tiếng Việt do Sổ Lặng dịch. w = vị trí trong sách, nếu biết. */
+   Bản tiếng Việt do Lowkeys dịch. w = vị trí trong sách, nếu biết. */
 window.SL_QUOTES={
 'one-minute':[
  {en:'I treat myself the way I would like others to treat me.',vi:'Tôi đối xử với bản thân theo cách tôi mong người khác đối xử với tôi.',st:'v',w:'Affirmations'},
