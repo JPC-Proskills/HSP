@@ -1,7 +1,46 @@
 # Sổ Lặng
 
-Một cuốn nhật ký kiểu tạp chí văn chương, dành cho người **hướng nội**, **nhạy cảm cao (HSP)** và **yêu sách**.
-Toàn bộ ứng dụng nằm trong một file `index.html`. Mở trực tiếp bằng trình duyệt là dùng được (dữ liệu lưu trong trình duyệt). Khi chạy dưới dạng artifact trên claude.ai, dữ liệu được lưu trong vùng riêng của tài khoản và chỉ bạn đọc được.
+Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**, **nhạy cảm cao (HSP)** và **yêu sách**.
+Đây là một web app cài được lên điện thoại (PWA), giao diện theo Material 3 và **chạy được khi không có mạng**. Dữ liệu chỉ lưu trên máy của bạn.
+
+## Dùng thử và cài đặt
+
+Địa chỉ sau khi bật GitHub Pages: **https://jpc-proskills.github.io/HSP/**
+
+1. Merge pull request vào nhánh `main`.
+2. Trên GitHub, vào **Settings → Pages**. Ở mục **Build and deployment**, chọn **Source: Deploy from a branch**, rồi chọn **Branch: `main`**, thư mục **`/ (root)`** và bấm **Save**.
+3. Đợi khoảng 1–2 phút rồi mở địa chỉ trên bằng điện thoại.
+4. Cài lên máy:
+   - **Android (Chrome):** chạm biểu tượng tải xuống ở góc trên của app, hoặc vào menu ⋮ rồi chọn **Cài đặt ứng dụng**.
+   - **iPhone (Safari):** chạm nút **Chia sẻ**, rồi chọn **Thêm vào MH chính**.
+5. Mở app một lần khi có mạng. Từ lần sau, app chạy được cả khi offline.
+
+### Dữ liệu
+- Mọi ghi chép được lưu trong bộ nhớ của trình duyệt hoặc ứng dụng trên máy. Không có máy chủ, không đồng bộ.
+- App xin trình duyệt giữ dữ liệu bền vững, nhưng bạn vẫn nên vào **Cài đặt → Sao lưu** thỉnh thoảng để tải về tệp `.json`. Khi đổi máy, dùng **Cài đặt → Khôi phục** để nạp lại tệp đó.
+- Xoá dữ liệu trang web của trình duyệt, hoặc gỡ app, sẽ làm mất ghi chép chưa sao lưu.
+
+### Trải nghiệm như app thật
+- Thanh điều hướng dưới cùng theo Material 3, gồm bốn mục: Hôm nay, Thực hành, Nhật ký và Tủ sách.
+- Mỗi màn hình là một hoạt động. Nút Back của điện thoại quay lại màn hình trước, và cũng đóng bảng hoặc hộp thoại đang mở.
+- Tắt kéo xuống để tải lại trang, tắt chọn chữ và tắt menu nhấn giữ (vẫn gõ được trong ô nhập). Màn hình được giữ sáng khi đang thở hoặc đếm một phút.
+- Font chữ: Nunito cho tiêu đề, Be Vietnam Pro cho nội dung, Lora cho trang viết và trích dẫn. Font được đóng gói sẵn để dùng khi offline.
+
+## Cấu trúc mã nguồn
+
+| Tệp | Vai trò |
+|---|---|
+| `index.html` | Khung ứng dụng |
+| `app.css` | Giao diện Material 3: bảng màu tạo từ màu gốc `#5b4bb0` (mực tím), sáng và tối |
+| `app.js` | Toàn bộ logic: điều hướng, các màn hình, lưu trữ |
+| `sw.js` | Service worker, lưu đệm để chạy offline |
+| `manifest.webmanifest` | Thông tin cài đặt: tên, icon, màu |
+| `icons/` | Icon launcher (thường và maskable), icon cho iOS, favicon |
+| `fonts/` | Nunito, Lora, Be Vietnam Pro (latin và tiếng Việt) |
+
+Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `so-lang-v2.0.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
+
+**Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
 ## Hướng đi
 
@@ -50,17 +89,17 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 | Tối | Đọc ít nhất 20 phút; trang viết, biết ơn, cộng hưởng, buông; kết thúc bằng tâm từ. |
 | Cuối tuần | Một "ngày làm biếng" không lịch hẹn; xem lại bảy ngày qua trong mục Nhật ký. |
 
-## Các mục của ứng dụng
+## Các màn hình
 
-- **Hôm nay**: mặt hồ, danh sách thực hành, ý của ngày, trang viết và sáu thẻ công cụ. Có thể lùi lại các ngày trước để viết tiếp.
-- **Thực hành**: hơi thở, một phút cho mình, chuông chánh niệm, thiền tâm từ, gợi ý khi quá tải.
-- **Nhật ký**: lịch năm tuần (màu là mức kích thích, chấm là cộng hưởng), tổng kết bảy ngày, các trang đã viết, chép toàn bộ nhật ký.
-- **Tủ sách**: kệ sách khởi đầu bằng các tác giả trên, số phút đã đọc mỗi cuốn, "những câu ở lại".
-- **Nền tảng**: giải thích tư tưởng và công cụ, nhịp ngày đề xuất.
+- **Hôm nay:** mặt hồ cùng sáu ô hoạt động (Viết, Kích thích, Biết ơn, Cộng hưởng, Hamburger, Năng lượng). Mỗi ô mở ra một màn hình riêng. Hai mũi tên ở trên dùng để lùi về các ngày trước.
+- **Thực hành:** Hơi thở chánh niệm, Một phút cho mình, Chuông chánh niệm, Thiền tâm từ, Khi quá tải.
+- **Nhật ký:** lịch tháng (màu mỗi ô là mức kích thích, chấm là khoảnh khắc cộng hưởng), xem lại từng ngày, tổng kết bảy ngày qua.
+- **Tủ sách:** ghi phút đọc trong ngày, những câu ở lại, danh sách sách và trạng thái đọc.
+- **Nền tảng** (biểu tượng ⓘ) và **Cài đặt** (biểu tượng bánh răng): tư tưởng gốc của từng công cụ, ngân sách năng lượng, mục tiêu thời gian lặng, sao lưu và khôi phục.
 
 ## Hướng phát triển tiếp
 
-- Nhắc "Một phút cho mình" theo lịch qua thông báo của hệ điều hành (cần bản cài đặt dạng ứng dụng desktop hoặc di động).
-- Thiền đi (walking meditation) theo Thích Nhất Hạnh, với nhịp bước và kệ.
-- Bản xem lại hằng tháng: những tuần nào thiếu trục cộng hưởng dọc (thiên nhiên), những ngày nào quá tải lặp lại sau loại sự kiện nào.
-- Lập kế hoạch trước một sự kiện xã hội theo Ilse Sand: chỗ nghỉ, giờ về, câu nói chuẩn bị sẵn.
+- Nhắc "Một phút cho mình" bằng thông báo của hệ điều hành, kể cả khi app đang đóng.
+- Thiền đi theo Thích Nhất Hạnh, có nhịp bước và bài kệ.
+- Bản xem lại hằng tháng.
+- Lập kế hoạch trước một sự kiện xã hội theo Ilse Sand.
