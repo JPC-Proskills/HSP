@@ -1,0 +1,25 @@
+{
+  "name": "Sổ Lặng",
+  "short_name": "Sổ Lặng",
+  "description": "Nhật ký và công cụ cân bằng cho người hướng nội, nhạy cảm và yêu sách.",
+  "lang": "vi",
+  "id": "./",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf8fd",
+  "theme_color": "#fdf8fd",
+  "categories": ["lifestyle", "health", "books"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Viết", "url": "./#write", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Hơi thở", "url": "./#breath", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
