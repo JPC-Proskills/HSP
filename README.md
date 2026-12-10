@@ -21,7 +21,7 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 - Xoá dữ liệu trang web của trình duyệt, hoặc gỡ app, sẽ làm mất ghi chép chưa sao lưu.
 
 ### Trải nghiệm như app thật
-- Thanh điều hướng dưới cùng theo Material 3, gồm bốn mục: Hôm nay, Thực hành, Nhật ký và Tủ sách.
+- Thanh điều hướng nổi theo Material 3, gồm bốn mục: Hôm nay, Lắng, Suy ngẫm và Sổ. Thanh tự ẩn khi cuộn xuống.
 - Mỗi màn hình là một hoạt động. Nút Back của điện thoại quay lại màn hình trước, và cũng đóng bảng hoặc hộp thoại đang mở.
 - Tắt kéo xuống để tải lại trang, tắt chọn chữ và tắt menu nhấn giữ (vẫn gõ được trong ô nhập). Màn hình được giữ sáng khi đang thở hoặc đếm một phút.
 - Font chữ: Nunito cho tiêu đề, Be Vietnam Pro cho nội dung, Lora cho trang viết và trích dẫn. Font được đóng gói sẵn để dùng khi offline.
@@ -31,12 +31,14 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | Tệp | Vai trò |
 |---|---|
 | `index.html` | Khung ứng dụng |
-| `app.css` | Giao diện Material 3: bảng màu tạo từ màu gốc `#5b4bb0` (mực tím), sáng và tối |
-| `app.js` | Toàn bộ logic: điều hướng, các màn hình, lưu trữ |
+| `app.css` | Giao diện Material 3 với ba bảng màu (Mực tím `#5b4bb0`, Sương xanh `#4f6f9f`, Editorial giấy ấm), mỗi bảng có sáng và tối; hiệu ứng chuyển cảnh |
+| `app.js` | Toàn bộ logic: điều hướng, các màn hình, mô phỏng, âm thanh, lưu trữ |
+| `content.js` | Nội dung song ngữ Việt và Anh: câu hỏi, bài kệ, sáu chiếc nón, ống kính, nguồn gốc từng công cụ |
+| `quotes.js` | Trích dẫn theo từng cuốn sách, bản gốc tiếng Anh kèm bản dịch, ghi rõ nguyên văn hay diễn ý |
 | `sw.js` | Service worker, lưu đệm để chạy offline |
 | `manifest.webmanifest` | Thông tin cài đặt: tên, icon, màu |
 | `icons/` | Icon launcher (thường và maskable), icon cho iOS, favicon |
-| `fonts/` | Nunito, Lora, Be Vietnam Pro (latin và tiếng Việt) |
+| `fonts/` | Nunito, Lora, Be Vietnam Pro, Newsreader (latin và tiếng Việt) |
 
 Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `so-lang-v2.0.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
 
@@ -66,8 +68,9 @@ Ba nguyên tắc thiết kế:
 | **Ayya Khema**, *Being Nobody, Going Nowhere* | Buông xả cái tôi và sự bám giữ. Tâm từ (mettā) lan dần từ mình ra muôn loài. | **Thiền tâm từ** năm vòng, **Điều mình buông xuống tối nay**. |
 | **Thích Nhất Hạnh**, *An lạc từng bước chân* | Hơi thở chánh niệm, chuông chánh niệm, bài kệ. | **Hơi thở chánh niệm** (vào 4 nhịp, ra 6 nhịp, theo kệ "Thở vào, tâm tĩnh lặng…"), **Chuông chánh niệm** reo theo khoảng thời gian bạn chọn. |
 | **Hartmut Rosa**, *Resonance* | Đời sống tốt là đời sống có cộng hưởng với thế giới, theo ba trục: ngang (con người), chéo (đồ vật, công việc, sách), dọc (thiên nhiên, nghệ thuật, điều thiêng liêng). Cộng hưởng không thể ép buộc. | **Cộng hưởng**: ghi khoảnh khắc theo trục. **Mặt hồ hôm nay**: hình minh hoạ chính của app. |
-| **Elaine Aron**, *The Highly Sensitive Person* | Khoảng 15–20% người có hệ thần kinh nhạy cảm cao (DOES: xử lý sâu, dễ quá tải, cảm xúc mạnh, nhận ra điều tinh tế). Mỗi người có một mức kích thích tối ưu, và thời gian nghỉ là nhu cầu. | **Nhiệt kế kích thích** 0–10 kèm gợi ý hạ kích thích, **Thời gian lặng**, danh sách **Khi quá tải**. |
+| **Elaine Aron**, *The Highly Sensitive Person* | Khoảng 15–20% người có hệ thần kinh nhạy cảm cao (DOES: xử lý sâu, dễ quá tải, cảm xúc mạnh, nhận ra điều tinh tế). Mỗi người có một mức kích thích tối ưu, và thời gian nghỉ là nhu cầu. | **Bàn trộn giác quan** (năm thanh: ánh sáng, âm thanh, con người, màn hình, việc dở), **Thời gian lặng**, **SOS hạ nhiệt** (thở, đếm 5-4-3-2-1, hộp xoa dịu), **Âm thanh che chắn**. |
 | **Ilse Sand**, *Highly Sensitive People in an Insensitive World* | Người nhạy cảm hay đặt chuẩn quá cao, ôm trách nhiệm và khó nói không. Biết giới hạn, lên kế hoạch nghỉ và nói thẳng nhu cầu. | **Năng lượng xã hội**: ngân sách điểm cho các cuộc gặp mỗi ngày, cùng mẫu **câu nói không nhẹ nhàng** để chép. |
+| **Edward de Bono**, *Six Thinking Hats* | Khó khăn lớn nhất của tư duy là sự rối: cảm xúc, dữ kiện, lý lẽ và hy vọng cùng ùa vào một lúc. Mỗi lúc chỉ nghĩ theo một kiểu. | **Sáu chiếc nón** từng bước, ra một bản đồ sáu màu. Thêm ba công cụ chống quyết định vội: **Phòng chờ quyết định** (niêm phong, mở lại với 10-10-10), **Bản nháp nguội**, **Ống kính góc nhìn**, và **Bình lắng** để chờ tâm lắng trước khi nghĩ. |
 
 Các câu trích hiện trong app là ý được diễn đạt lại theo tinh thần của tác giả, không phải nguyên văn.
 
@@ -91,11 +94,18 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 
 ## Các màn hình
 
-- **Hôm nay:** mặt hồ cùng sáu ô hoạt động (Viết, Kích thích, Biết ơn, Cộng hưởng, Hamburger, Năng lượng). Mỗi ô mở ra một màn hình riêng. Hai mũi tên ở trên dùng để lùi về các ngày trước.
-- **Thực hành:** Hơi thở chánh niệm, Một phút cho mình, Chuông chánh niệm, Thiền tâm từ, Khi quá tải.
-- **Nhật ký:** lịch tháng (màu mỗi ô là mức kích thích, chấm là khoảnh khắc cộng hưởng), xem lại từng ngày, tổng kết bảy ngày qua.
-- **Tủ sách:** ghi phút đọc trong ngày, những câu ở lại, danh sách sách và trạng thái đọc.
-- **Nền tảng** (biểu tượng ⓘ) và **Cài đặt** (biểu tượng bánh răng): tư tưởng gốc của từng công cụ, ngân sách năng lượng, mục tiêu thời gian lặng, sao lưu và khôi phục.
+Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện lại khi cuộn lên.
+
+- **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu), mặt hồ với nút **Quá tải?**, sáu ô hoạt động: Viết, Kích thích (bàn trộn), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
+- **Lắng:** SOS hạ nhiệt, Bình lắng, Hơi thở (bốn nhịp, vòng tròn phẳng), Một phút cho mình, Âm thanh che chắn, Chuông chánh niệm, Thiền tâm từ.
+- **Suy ngẫm:** Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn, cùng các phong bì đang chờ và các buổi gần đây.
+- **Sổ:** hai phần **Nhật ký** (lịch tháng, xem lại từng ngày, bảy ngày qua) và **Tủ sách** (phiên đọc có tiếng mưa, trích dẫn song ngữ của từng cuốn, câu ở lại của bạn).
+- Mỗi công cụ có nút ⓘ giải thích vì sao có công cụ đó.
+- **Cài đặt:** ba giao diện (Mực tím, Sương xanh, Editorial), sáng/tối/theo máy, tiếng Việt hoặc tiếng Anh, ngân sách năng lượng, hộp xoa dịu, sao lưu và khôi phục.
+
+### Về trích dẫn
+
+Mỗi câu ghi rõ **Nguyên văn** (lời văn đã được đối chiếu với từ hai nguồn trở lên) hay **Diễn ý** (ý của tác giả, diễn đạt lại). Bản tiếng Việt do Sổ Lặng dịch. Khi chuyển giao diện sang tiếng Anh, chỉ còn bản gốc.
 
 ## Hướng phát triển tiếp
 
@@ -103,3 +113,4 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 - Thiền đi theo Thích Nhất Hạnh, có nhịp bước và bài kệ.
 - Bản xem lại hằng tháng.
 - Lập kế hoạch trước một sự kiện xã hội theo Ilse Sand.
+- Đợt 2: pin xã hội dự báo cho cả tuần, tập nói không bằng hội thoại mô phỏng.
