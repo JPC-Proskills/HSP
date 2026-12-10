@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ Lặng</title>
+<meta name="claude:search" content="Sổ Lặng là cuốn nhật ký cá nhân phong cách tạp chí dành cho người hướng nội và nhạy cảm cao, yêu sách. Mỗi ngày bạn viết một trang, đo mức kích thích, ghi điều biết ơn, khoảnh khắc cộng hưởng, ngân sách năng lượng xã hội và thời gian đọc; có phòng thực hành hơi thở, một phút cho mình, chuông chánh niệm và thiền tâm từ. Giao diện như một trang báo văn chương màu mực tím, với hình mặt hồ gợn sóng theo trạng thái trong ngày. Còn gọi là journal, diary, sổ cân bằng, mindfulness tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and tender: a private literary diary, quiet, lots of air, few hues
+   IDEA a small literary quarterly printed for one reader, in Vietnamese school "mực tím" ink
+   PICTURE "Mặt hồ hôm nay": a lake surface whose ripples are the day's practices; it turns choppy when overstimulated, resonance moments float on three axes
+   COLOUR white paper, mực tím ink and masthead band, lotus pink accent, leaf green only for nature
+   TYPE Cormorant Garamond display, Literata for writing, Be Vietnam Pro for controls
+   LAYOUT laptop: masthead band, lake + checklist left, thought and writing page right, six cards below; phone: title, lake, page, cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120f24);--paper:light-dark(#ffffff,#17132e);--wash:light-dark(#f3f0fa,#1f1a3d);
+--ink:light-dark(#221b45,#ece8fb);--mute:light-dark(#5f587f,#aca5cf);--rule:light-dark(#dcd6ee,#302a57);
+--band:light-dark(#2b2063,#1d1645);--bandink:#f4f1ff;
+--sen:light-dark(#cf2f68,#f2709e);--d:light-dark(#4c4fd0,#9ea2f7);--leaf:light-dark(#2f7a52,#7fcb9c);
+--serif:"Literata",Georgia,serif;--disp:"Cormorant Garamond","Literata",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(24px,3.4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mast{background:var(--band);color:var(--bandink);padding-bottom:0}
+.mrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.brand{font:italic 600 clamp(44px,7vw,76px)/.95 var(--disp);letter-spacing:-.02em;margin:0}
+.sub{font:15px/1.4 var(--serif);opacity:.85;margin:6px 0 0}
+.dnav{display:flex;align-items:center;gap:8px}
+.dnav b{font:500 clamp(20px,2.4vw,26px)/1.2 var(--disp);white-space:nowrap}
+.ib{min-width:44px;height:44px;border-radius:22px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;cursor:pointer;padding:0 14px}
+.ib:disabled{opacity:.35;cursor:default}
+.ib:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.ib:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sen);outline-offset:2px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:22px;border-top:1px solid color-mix(in srgb,var(--bandink) 25%,transparent)}
+nav a{flex:none;color:var(--bandink);text-decoration:none;padding:12px 14px 14px;font-weight:500;opacity:.78;border-bottom:3px solid transparent}
+nav a:hover{opacity:1}
+nav a[aria-current=page]{opacity:1;border-bottom-color:var(--sen)}
+h2{font:600 clamp(30px,3.6vw,42px)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h3{font:600 26px/1.1 var(--disp);margin:0}
+.by{font:italic 14px/1.4 var(--serif);color:var(--mute);margin:2px 0 12px}
+p{margin:0 0 10px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.fig{position:relative;min-height:330px;background:var(--wash);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font:italic 16px/1.45 var(--serif);margin:12px 0 14px}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--d)}
+.dot.ok{background:var(--d)}
+.dot.half{background:linear-gradient(90deg,var(--d) 50%,transparent 50%)}
+.num{white-space:nowrap;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.mini{height:36px;min-width:44px;padding:0 10px;border-radius:18px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-size:14px;white-space:nowrap}
+.mini:hover{border-color:var(--d)}
+.thought{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:14px 0 16px;margin-bottom:18px}
+.thought q{display:block;quotes:none;font:italic 500 clamp(22px,2.3vw,28px)/1.3 var(--disp)}
+.thought small{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+.pagehd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.write{width:100%;min-height:440px;resize:vertical;border:0;border-left:2px solid var(--sen);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.9em - 1px),var(--rule) calc(1.9em - 1px),var(--rule) 1.9em);font:17px/1.9 var(--serif);padding:0 0 0 18px;background-attachment:local}
+.write:focus{outline:none;border-left-color:var(--d)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{border-top:2px solid var(--ink);padding-top:14px}
+.field{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font-size:16px}
+textarea.field{resize:vertical;font-family:var(--serif)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .field{flex:1 1 160px;width:auto}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-weight:500}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.sen{background:var(--sen);color:#fff}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{border-color:currentColor;background:color-mix(in srgb,currentColor 12%,var(--paper));font-weight:600}
+.ax-h{color:var(--sen)}.ax-d{color:var(--d)}.ax-v{color:var(--leaf)}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule)}
+.list li span{flex:1}
+.list li .tag,.list li .num{flex:none}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;min-width:32px;min-height:32px;font-size:18px;line-height:1}
+.x:hover{color:var(--sen)}
+.tag{font-size:13px;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--sen);height:44px}
+.zone{font:italic 16px/1.45 var(--serif);margin:4px 0 8px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-6px}
+.ham{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:12px;font-size:14px}
+.ham .q{background:var(--wash);border-radius:4px;padding:8px;min-height:84px}
+.ham .q b{display:block;font:600 18px/1.1 var(--disp);margin-bottom:4px}
+.ham .q.best{background:color-mix(in srgb,var(--sen) 14%,var(--wash))}
+.ham .lab{font-size:13px;color:var(--mute);align-self:center;text-align:center}
+.ham .vl{writing-mode:vertical-rl;transform:rotate(180deg)}
+.ham .q div{display:flex;justify-content:space-between;gap:4px}
+.meter{height:12px;border-radius:6px;background:var(--wash);overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--d);border-radius:6px}
+.meter.over i{background:var(--sen)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:500;min-height:36px;display:flex;align-items:center}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--rule);font:15px/1.5 var(--serif)}
+.prac{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px)}
+.breath{display:grid;place-items:center;min-height:440px;background:var(--wash);border-radius:6px;position:relative;overflow:hidden;padding:24px}
+.orb{width:min(62vw,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,color-mix(in srgb,var(--d) 30%,var(--paper)),color-mix(in srgb,var(--d) 70%,var(--band)));transform:scale(.62);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1)}
+.gatha{font:italic 500 clamp(24px,3vw,32px)/1.25 var(--disp);text-align:center;min-height:2.6em;margin:18px 0 6px}
+.ring{width:200px;height:200px;margin:8px auto 10px;display:block}
+.stack2{display:grid;gap:clamp(20px,3vw,32px)}
+.metta{font:italic 500 clamp(22px,2.6vw,28px)/1.3 var(--disp);min-height:5.4em}
+.steps{display:flex;gap:6px;margin:8px 0 12px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--rule)}
+.steps i.on{background:var(--sen)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{font-size:13px;color:var(--mute);text-align:center}
+.cell{aspect-ratio:1;border-radius:6px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;padding:6px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:14px}
+.cell.today{border:2px solid var(--ink)}
+.cell .ds{display:flex;gap:3px;flex-wrap:wrap}
+.cell .ds i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.hbar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.hbar div{height:12px;background:var(--wash);border-radius:6px;overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:6px;background:currentColor}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:14px;margin:12px 0}
+.figs div{border-top:1px solid var(--rule);padding-top:8px}
+.figs b{display:block;font:600 34px/1 var(--disp)}
+.entry{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--rule)}
+.entry h4{margin:0;font:600 22px/1.15 var(--disp)}
+.entry .txt{font:16px/1.7 var(--serif);white-space:pre-wrap}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.book h4{margin:0;font:600 24px/1.15 var(--disp)}
+.book select{min-height:40px;border-radius:20px;border:1px solid var(--rule);background:var(--paper);padding:0 10px}
+.quote{border-top:1px solid var(--rule);padding:14px 0;font:italic 18px/1.55 var(--serif)}
+.quote small{display:block;font:14px/1.4 var(--sans);color:var(--mute);margin-top:4px}
+.authors{border-top:2px solid var(--ink)}
+.au{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(14px,2.4vw,32px);padding:20px 0;border-bottom:1px solid var(--rule)}
+.au h3{font-size:28px}
+.au .tool{background:var(--wash);border-radius:6px;padding:12px 14px;font-size:15px}
+.au .tool b{display:block;margin-bottom:4px}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--rule)}
+.sched time{font:600 30px/1 var(--disp);white-space:nowrap}
+.intro{font:18px/1.65 var(--serif);max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.bellbox{position:fixed;inset:auto 16px 16px auto;max-width:340px;background:var(--band);color:var(--bandink);padding:20px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:9}
+.bellbox h3{color:var(--bandink)}
+.foot{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+.rip{animation:sway 9s ease-in-out infinite}
+@keyframes sway{50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.rip{animation:none}.orb{transition:none}}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.au{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.au .tool{grid-column:1/-1}}
+@media (max-width:760px){.lead,.prac,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.au{grid-template-columns:minmax(0,1fr)}.entry,.sched li{grid-template-columns:minmax(0,1fr);gap:6px}.book{grid-template-columns:minmax(0,1fr) auto}.book .num{grid-column:1/-1}.write{min-height:300px}.cell{padding:3px;font-size:12px}.cell .ds i{width:5px;height:5px}}
+</style>
+</head>
+<body>
+<header class="band mast">
+  <div class="wrap">
+    <div class="mrow">
+      <div>
+        <h1 class="brand">Sổ Lặng</h1>
+        <p class="sub">Nhật ký cho người đọc sách, sống chậm và cảm nhận sâu</p>
+      </div>
+      <div class="dnav" aria-label="Chọn ngày">
+        <button class="ib" id="prev" aria-label="Ngày trước">‹</button>
+        <b id="dlabel"></b>
+        <button class="ib" id="next" aria-label="Ngày sau">›</button>
+        <button class="ib" id="tday">Hôm nay</button>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#hom-nay">Hôm nay</a>
+      <a href="#thuc-hanh">Thực hành</a>
+      <a href="#nhat-ky">Nhật ký</a>
+      <a href="#tu-sach">Tủ sách</a>
+      <a href="#nen-tang">Nền tảng</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="bellbox" id="bellbox" hidden role="dialog" aria-live="polite">
+  <h3>Chuông chánh niệm</h3>
+  <p class="cap" style="margin:8px 0 14px">Dừng lại. Thở vào, biết mình đang thở vào. Thở ra, mỉm cười. Ba hơi thôi.</p>
+  <button class="btn sen" id="bellok">Mình đã trở về</button>
+</div>
+
+<footer class="band foot"><div class="wrap" id="status">Đang mở sổ…</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dateOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const todayKey=()=>keyOf(new Date());
+const WD=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const longDate=k=>{const d=dateOf(k);return WD[d.getDay()]+', '+d.getDate()+' tháng '+(d.getMonth()+1)};
+const doy=k=>{const d=dateOf(k);return Math.round((d-new Date(d.getFullYear(),0,1))/864e5)+1};
+
+/* ---------- content ---------- */
+const THOUGHTS=[
+ ['Chăm sóc bản thân không phải ích kỷ. Người biết chăm mình mới còn sức để chăm người khác.','Spencer Johnson'],
+ ['Dừng một phút, nhìn điều mình thật sự muốn, rồi xem việc mình đang làm có hướng về đó không.','Spencer Johnson'],
+ ['Cho phép mình được là con người: buồn, lo, mệt đều là một phần của một đời sống trọn vẹn.','Tal Ben-Shahar'],
+ ['Hạnh phúc nằm ở chỗ niềm vui hôm nay gặp ý nghĩa cho ngày mai.','Tal Ben-Shahar'],
+ ['Làm ít đi một chút. Đơn giản hoá thường là đường ngắn nhất tới bình an.','Tal Ben-Shahar'],
+ ['Không cần trở thành ai, không cần đi đến đâu. Buông bớt điều đang bám giữ, tâm tự nhẹ đi.','Ayya Khema'],
+ ['Lòng từ bắt đầu từ chính mình, rồi lan ra như những vòng sóng.','Ayya Khema'],
+ ['Mỗi hơi thở là một cánh cửa đưa ta về giây phút hiện tại.','Thích Nhất Hạnh'],
+ ['Không có con đường nào dẫn đến hạnh phúc; hạnh phúc chính là con đường.','Thích Nhất Hạnh'],
+ ['Đời sống tốt không đo bằng tốc độ hay số lượng, mà bằng những mối liên hệ khiến ta rung động và được đáp lại.','Hartmut Rosa'],
+ ['Cộng hưởng không thể ép buộc. Hãy chừa chỗ trống cho điều không nằm trong kế hoạch.','Hartmut Rosa'],
+ ['Nhạy cảm không phải khiếm khuyết; đó là cách xử lý thế giới sâu hơn, và nó cần thời gian nghỉ.','Elaine Aron'],
+ ['Khi quá tải, hãy giảm kích thích trước, rồi mới suy nghĩ và quyết định.','Elaine Aron'],
+ ['Bạn được phép đặt giới hạn. Nói không với người khác đôi khi là nói có với chính mình.','Ilse Sand'],
+ ['Hạ bớt đòi hỏi với bản thân. Đủ tốt là đủ.','Ilse Sand']];
+const AX={h:['Con người','ax-h','var(--sen)'],d:['Sách & việc','ax-d','var(--d)'],v:['Thiên nhiên','ax-v','var(--leaf)']};
+const REST_IDEAS=['Tắt bớt đèn, tắt thông báo, đeo tai nghe chống ồn','Đi bộ chậm mười phút, nhìn cây hoặc mặt nước','Nằm nhắm mắt, đặt tay lên bụng, thở dài hơi ra','Đọc vài trang một cuốn sách quen thuộc','Tắm nước ấm, không mang điện thoại theo','Viết ra ba điều đang làm mình quá tải, rồi gập sổ','Ngồi một mình trong phòng yên tĩnh, không làm gì cả','Uống một tách trà thật chậm, chỉ uống trà'];
+const SAYS=['Cảm ơn bạn đã nghĩ tới mình. Hôm nay mình cần nghỉ để nạp lại năng lượng, mình hẹn dịp khác nhé.','Mình sẽ ghé một chút và xin phép về sớm.','Cho mình suy nghĩ đến mai rồi trả lời bạn nhé.','Mình thích gặp riêng hơn là đi đông người. Tuần sau mình cà phê hai đứa được không?','Việc này mình chưa nhận thêm được. Mình muốn làm tốt những việc đang có.'];
+const GATHA=['Thở vào, tâm tĩnh lặng','Thở ra, miệng mỉm cười','An trú hiện tại','Giây phút tuyệt vời'];
+const METTA=[['Bản thân','Mong cho mình được bình an. Mong cho mình được an toàn và khoẻ mạnh. Mong cho mình sống nhẹ nhàng, thảnh thơi.'],['Người thương','Hình dung một người thương. Mong cho người ấy được bình an, được an toàn, sống nhẹ nhàng và thảnh thơi.'],['Người quen sơ','Hình dung một người bạn chỉ gặp thoáng qua. Mong cho người ấy cũng được bình an như mình.'],['Người khó thương','Hình dung một người khiến mình khó chịu. Người ấy cũng muốn hạnh phúc. Mong cho người ấy được bình an.'],['Tất cả','Để lòng từ lan ra như vòng sóng: mong cho tất cả mọi người, mọi loài, được bình an và không sợ hãi.']];
+const ONE_Q=['Lúc này mình đang cảm thấy gì trong thân và trong lòng?','Mình thật sự cần gì, ngay bây giờ?','Một việc nhỏ để chăm sóc mình trong giờ tới là gì?'];
+const BOOKS0=[
+ {id:'b1',t:'One Minute for Yourself',a:'Spencer Johnson',s:'xong'},
+ {id:'b2',t:'Happier',a:'Tal Ben-Shahar',s:'xong'},
+ {id:'b3',t:'Being Nobody, Going Nowhere',a:'Ayya Khema',s:'xong'},
+ {id:'b4',t:'An lạc từng bước chân',a:'Thích Nhất Hạnh',s:'xong'},
+ {id:'b5',t:'Resonance',a:'Hartmut Rosa',s:'xong'},
+ {id:'b6',t:'The Highly Sensitive Person',a:'Elaine N. Aron',s:'xong'},
+ {id:'b7',t:'Highly Sensitive People in an Insensitive World',a:'Ilse Sand',s:'xong'}];
+const ST={dang:'Đang đọc',muon:'Muốn đọc',xong:'Đã đọc'};
+
+/* ---------- storage: private db docs, with this browser as fallback ---------- */
+const LSK='solang:v1';
+const store={docs:{}};
+try{Object.assign(store.docs,JSON.parse(localStorage.getItem(LSK)||'{}'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LSK,JSON.stringify(store.docs))}catch(e){}};
+let col=null;const tm={},busy={},again={};
+const blank=()=>({page:'',stim:null,one:0,breath:0,grat:['','',''],res:[],ham:[],en:[],read:{book:'',min:0,line:''},let:'',perm:'',rest:0});
+const D=k=>{const x=store.docs[k];return x?Object.assign(blank(),JSON.parse(JSON.stringify(x))):blank()};
+const prefs=()=>{const p=store.docs.prefs;return Object.assign({books:JSON.parse(JSON.stringify(BOOKS0)),budget:5,restGoal:60},p?JSON.parse(JSON.stringify(p)):{})};
+function put(k,o){o.k=k;o.u=Date.now();store.docs[k]=o;saveLocal();if(col){clearTimeout(tm[k]);tm[k]=setTimeout(()=>push(k),700)}}
+async function push(k){if(busy[k]){again[k]=1;return}busy[k]=1;try{await col.doc(k).set(JSON.parse(JSON.stringify(store.docs[k])))}catch(e){status('Chưa lưu được lên tài khoản lúc này; bản trên trình duyệt vẫn còn.')}busy[k]=0;if(again[k]){again[k]=0;push(k)}}
+const status=t=>{$('#status').textContent=t};
+async function connect(){
+  const c=window.claude;if(!c||!c.use){status('Sổ đang lưu trên trình duyệt này.');return}
+  let timer;
+  try{
+    const done=(async()=>{const db=await c.use('db');const u=await c.use('user');if(!db||!u)return null;const id=await u.id();if(!id)return null;const cc=db.collection('data/users/'+id);const snap=await cc.get();return {cc,snap}})();
+    const r=await Promise.race([done,new Promise(res=>{timer=setTimeout(()=>res('late'),10000)})]);
+    clearTimeout(timer);
+    if(!r||r==='late'){status('Sổ đang lưu trên trình duyệt này.');return}
+    const remote={};
+    for(const s of r.snap.docs){const v=s.data();if(v&&v.k)remote[v.k]=JSON.parse(JSON.stringify(v))}
+    for(const k in remote){if(!store.docs[k]||(remote[k].u||0)>(store.docs[k].u||0))store.docs[k]=remote[k]}
+    saveLocal();col=r.cc;
+    if(!(r.snap.metadata&&r.snap.metadata.fromCache)){for(const k in store.docs){if(!remote[k]||(store.docs[k].u||0)>(remote[k].u||0))push(k)}}
+    status('Sổ được lưu riêng trong tài khoản Claude của bạn. Chỉ bạn đọc được.');
+    render();
+  }catch(e){clearTimeout(timer);status('Sổ đang lưu trên trình duyệt này.')}
+}
+
+/* ---------- state ---------- */
+let cur=todayKey();
+const VIEWS=['hom-nay','thuc-hanh','nhat-ky','tu-sach','nen-tang'];
+const view=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'hom-nay'};
+
+function checks(d){
+  const p=prefs();const g=d.grat.filter(x=>x.trim()).length;
+  return [
+   ['Một phút cho mình',Math.min(d.one/3,1),d.one+'/3 lần','<a class="mini" href="#thuc-hanh" data-a="gomin" style="display:inline-grid;place-items:center;text-decoration:none">Bắt đầu</a>'],
+   ['Hơi thở chánh niệm',Math.min(d.breath/10,1),d.breath+'/10 hơi','<a class="mini" href="#thuc-hanh" style="display:inline-grid;place-items:center;text-decoration:none">Thở</a>'],
+   ['Ba điều biết ơn',g/3,g+'/3',''],
+   ['Khoảnh khắc cộng hưởng',Math.min(d.res.length,1),d.res.length+' lần',''],
+   ['Đọc sách',Math.min((+d.read.min||0)/20,1),(+d.read.min||0)+'/20 phút','<button class="mini" data-a="read10">+10 phút</button>'],
+   ['Thời gian lặng',Math.min(d.rest/p.restGoal,1),d.rest+'/'+p.restGoal+' phút','<button class="mini" data-a="rest15">+15 phút</button>'],
+   ['Trang viết',d.page.trim()?1:0,d.page.trim()?d.page.trim().split(/\s+/).length+' chữ':'chưa viết','']];
+}
+const zone=s=>s==null?['Chưa đo. Bạn đang ở mức nào?','']:s<=2?['Hơi thiếu kích thích. Có thể đón một điều mới mẻ nhẹ nhàng.','']:s<=6?['Vùng tối ưu. Bạn đang ở mức dễ chịu.','']:s<=8?['Đang lên cao. Hãy rút bớt một nguồn kích thích.','w']:['Quá tải. Dừng lại, tìm chỗ yên tĩnh trước khi làm gì khác.','w'];
+
+/* ---------- views ---------- */
+function vToday(){
+  const d=D(cur),p=prefs();const th=THOUGHTS[doy(cur)%THOUGHTS.length];
+  const z=zone(d.stim);
+  const opts=p.books.map(b=>`<option value="${esc(b.id)}"${b.id===d.read.book?' selected':''}>${esc(b.t)}</option>`).join('');
+  return `<section class="band"><div class="wrap lead">
+   <div>
+     <div class="fig" id="lakebox"><svg id="lake" role="img" aria-label="Mặt hồ hôm nay"></svg></div>
+     <p class="cap" id="lakecap"></p>
+     <ul class="checks" id="checks"></ul>
+   </div>
+   <div>
+     <div class="thought"><q>${esc(th[0])}</q><small>Theo tinh thần ${esc(th[1])}</small></div>
+     <div class="pagehd"><h2>Trang viết</h2><span class="num" id="wc"></span></div>
+     <p class="by">Viết chậm, không cần hay. Hôm nay đã chạm vào bạn ra sao?</p>
+     <textarea class="write" id="f-page" data-f="page" aria-label="Trang viết hôm nay" placeholder="Sáng nay…">${esc(d.page)}</textarea>
+   </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap cards">
+   <article class="card">
+     <h3>Nhiệt kế kích thích</h3><p class="by">Theo Elaine Aron: mỗi người nhạy cảm có một mức kích thích tối ưu</p>
+     <input type="range" min="0" max="10" step="1" id="f-stim" data-f="stim" value="${d.stim??3}" aria-label="Mức kích thích từ 0 đến 10">
+     <div class="scale"><span>0 lặng</span><span id="stimv">${d.stim??'chưa đo'}</span><span>10 quá tải</span></div>
+     <p class="zone" id="zone">${esc(z[0])}</p>
+     <div id="ideas"></div>
+     <div class="row" style="margin-top:8px"><span>Thời gian lặng: <b id="restv">${d.rest}</b> phút</span><button class="mini" data-a="rest15">+15</button><button class="mini" data-a="rest-15">−15</button></div>
+   </article>
+   <article class="card">
+     <h3>Cộng hưởng</h3><p class="by">Theo Hartmut Rosa: điều gì khiến bạn rung động và thấy được đáp lại?</p>
+     <div class="row" role="group" aria-label="Trục cộng hưởng" id="axes">${Object.entries(AX).map(([k,a],i)=>`<button class="chip ${a[1]}" data-ax="${k}" aria-pressed="${i===0}">${a[0]}</button>`).join('')}</div>
+     <div class="row" style="margin-top:8px"><input class="field" id="f-res" placeholder="Tiếng mưa trên mái hiên…" aria-label="Khoảnh khắc cộng hưởng"><button class="btn" data-a="addres">Ghi</button></div>
+     <ul class="list" id="reslist"></ul>
+     <p class="small muted" style="margin-top:10px">Ngang là con người, chéo là sách, việc, đồ vật; dọc là thiên nhiên, nghệ thuật, điều thiêng liêng.</p>
+   </article>
+   <article class="card">
+     <h3>Biết ơn và buông</h3><p class="by">Theo Tal Ben-Shahar và Ayya Khema</p>
+     ${[0,1,2].map(i=>`<input class="field" style="margin-bottom:6px" id="f-g${i}" data-f="grat${i}" value="${esc(d.grat[i])}" placeholder="${['Một tách trà ấm','Tin nhắn của một người bạn','Mười trang sách trước khi ngủ'][i]}" aria-label="Điều biết ơn ${i+1}">`).join('')}
+     <label class="small muted" for="f-perm" style="display:block;margin-top:8px">Hôm nay mình cho phép mình cảm thấy…</label>
+     <input class="field" id="f-perm" data-f="perm" value="${esc(d.perm)}" placeholder="mệt, và điều đó không sao">
+     <label class="small muted" for="f-let" style="display:block;margin-top:8px">Điều mình buông xuống tối nay</label>
+     <input class="field" id="f-let" data-f="let" value="${esc(d.let)}" placeholder="câu nói làm mình nghĩ mãi">
+   </article>
+   <article class="card">
+     <h3>Bánh hamburger</h3><p class="by">Theo Tal Ben-Shahar: niềm vui hôm nay, ý nghĩa ngày mai</p>
+     <div class="row"><input class="field" id="f-ham" placeholder="Một việc đã làm hôm nay" aria-label="Hoạt động"></div>
+     <div class="row" style="margin-top:6px"><button class="chip ax-h" id="hp" aria-pressed="true">Vui lúc này</button><button class="chip ax-d" id="hm" aria-pressed="true">Có ý nghĩa về sau</button><button class="btn" data-a="addham">Thêm</button></div>
+     <div class="ham" id="ham"></div>
+   </article>
+   <article class="card">
+     <h3>Năng lượng xã hội</h3><p class="by">Theo Ilse Sand: biết giới hạn của mình, và nói ra</p>
+     <div class="row"><input class="field" id="f-en" placeholder="Họp nhóm, gọi điện, tiệc…" aria-label="Cuộc gặp"><select class="field" id="f-enc" style="flex:0 0 7.5em" aria-label="Mức tốn sức"><option value="1">Nhẹ</option><option value="2" selected>Vừa</option><option value="3">Nặng</option></select><button class="btn" data-a="adden">Thêm</button></div>
+     <div class="meter" id="enm"><i></i></div>
+     <p class="small" id="ent"></p>
+     <ul class="list" id="enlist"></ul>
+     <div class="row small" style="margin-top:8px"><label for="f-bud">Ngân sách mỗi ngày</label><input class="field" type="number" min="1" max="15" id="f-bud" value="${p.budget}" style="flex:0 0 5em"></div>
+     <details><summary>Câu nói không, nhẹ nhàng</summary>${SAYS.map((s,i)=>`<div class="say"><span>${esc(s)}</span><button class="mini" data-copy="${i}">Chép</button></div>`).join('')}</details>
+   </article>
+   <article class="card">
+     <h3>Đọc hôm nay</h3><p class="by">Sách là trục cộng hưởng chéo, một nơi trú ẩn yên tĩnh</p>
+     <select class="field" id="f-book" data-f="book" aria-label="Sách đang đọc"><option value="">Chọn sách…</option>${opts}</select>
+     <div class="row" style="margin-top:6px"><input class="field" type="number" min="0" id="f-min" data-f="min" value="${+d.read.min||0}" style="flex:0 0 6em" aria-label="Số phút đọc"><span>phút</span><button class="mini" data-a="read10">+10</button></div>
+     <label class="small muted" for="f-line" style="display:block;margin-top:8px">Một câu ở lại với bạn</label>
+     <textarea class="field" id="f-line" data-f="line" rows="3" placeholder="Chép lại một câu, hoặc ý của bạn về nó">${esc(d.read.line)}</textarea>
+   </article>
+  </div></section>`;
+}
+function vPractice(){
+  const p=prefs();
+  return `<section class="band"><div class="wrap prac">
+   <div>
+     <h2>Hơi thở chánh niệm</h2><p class="by">Theo Thích Nhất Hạnh: thở vào bốn nhịp, thở ra sáu nhịp, theo bài kệ</p>
+     <div class="breath"><div style="display:grid;place-items:center;width:100%">
+       <div class="orb" id="orb"></div>
+       <p class="gatha" id="gatha">Mời bạn ngồi yên, lưng thẳng, vai buông</p>
+       <p class="num" id="bcount">Hôm nay: ${D(todayKey()).breath} hơi thở</p>
+       <button class="btn sen" id="bbtn" data-a="breath" style="margin-top:10px">Bắt đầu thở</button>
+     </div></div>
+   </div>
+   <div class="stack2">
+     <article class="card">
+       <h3>Một phút cho mình</h3><p class="by">Theo Spencer Johnson: chăm mình trước, để còn sức chăm người</p>
+       <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--rule)" stroke-width="10"/><circle id="mring" cx="100" cy="100" r="86" fill="none" stroke="var(--sen)" stroke-width="10" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="msec" x="100" y="114" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="52" font-weight="600" fill="currentColor">60</text></svg>
+       <p class="zone" id="mq" style="text-align:center">${esc(ONE_Q[0])}</p>
+       <div class="row" style="justify-content:center"><button class="btn" id="mbtn" data-a="minute">Bắt đầu một phút</button></div>
+     </article>
+     <article class="card">
+       <h3>Chuông chánh niệm</h3><p class="by">Mỗi lần chuông reo, dừng lại ba hơi thở. Chuông chỉ reo khi trang này đang mở.</p>
+       <div class="row"><select class="field" id="bellmin" style="flex:0 0 9em" aria-label="Khoảng cách chuông">${[15,25,45,60,90].map(m=>`<option value="${m}"${m===(p.bellMin||45)?' selected':''}>Mỗi ${m} phút</option>`).join('')}</select><button class="btn" id="bellbtn" data-a="bell">${bellT?'Tắt chuông':'Bật chuông'}</button><button class="mini" data-a="ring">Nghe thử</button></div>
+       <p class="small muted" id="bellnext" style="margin-top:8px"></p>
+     </article>
+   </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+   <article class="card">
+     <h3>Thiền tâm từ</h3><p class="by">Theo Ayya Khema: lòng từ lan dần từ mình ra muôn loài</p>
+     <div class="steps" id="msteps"></div>
+     <p class="small muted" id="mwho"></p>
+     <p class="metta" id="mtext"></p>
+     <div class="row"><button class="btn alt" data-a="mprev">Trước</button><button class="btn" data-a="mnext">Tiếp</button></div>
+   </article>
+   <article class="card">
+     <h3>Khi quá tải</h3><p class="by">Theo Elaine Aron: giảm kích thích trước, suy nghĩ sau</p>
+     <ul class="list">${REST_IDEAS.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul>
+     <div class="row" style="margin-top:12px"><button class="btn alt" data-a="rest15">Ghi 15 phút lặng</button></div>
+   </article>
+  </div></section>`;
+}
+function vArchive(){
+  const t=dateOf(todayKey());
+  const s0=new Date(t);s0.setDate(t.getDate()-((t.getDay()+6)%7)-28);
+  let cells='';for(let i=0;i<35;i++){const dd=new Date(s0);dd.setDate(s0.getDate()+i);const k=keyOf(dd);const x=store.docs[k];const fut=dd>t;
+    const st=x&&x.stim!=null?x.stim:null;const bg=st==null?'var(--paper)':`color-mix(in srgb,${st>=7?'var(--sen)':'var(--d)'} ${st>=7?20+ (st-7)*15:10+st*6}%,var(--paper))`;
+    const dots=x?(x.res||[]).map(r=>`<i class="${AX[r.a]?AX[r.a][1]:''}"></i>`).join(''):'';
+    cells+=`<button class="cell${k===todayKey()?' today':''}" ${fut?'disabled style="opacity:.35"':''} data-day="${k}" style="background:${bg}" aria-label="${esc(longDate(k))}"><span>${dd.getDate()}</span><span class="ds">${dots}</span></button>`}
+  const wk=[];for(let i=0;i<7;i++){const dd=new Date(t);dd.setDate(t.getDate()-i);wk.push(D(keyOf(dd)))}
+  const stims=wk.filter(x=>x.stim!=null).map(x=>x.stim);
+  const ax={h:0,d:0,v:0};wk.forEach(x=>x.res.forEach(r=>{if(ax[r.a]!=null)ax[r.a]++}));const axm=Math.max(1,...Object.values(ax));
+  const hamq={hp:0,rr:0,he:0,ni:0};wk.forEach(x=>x.ham.forEach(h=>hamq[hq(h)]++));const hm=Math.max(1,...Object.values(hamq));
+  const sum=f=>wk.reduce((a,x)=>a+f(x),0);
+  const days=Object.keys(store.docs).filter(k=>/^\d{4}-/.test(k)).sort().reverse().map(k=>[k,D(k)]).filter(([k,x])=>x.page.trim()||x.grat.some(g=>g.trim())||x.res.length||x.read.line.trim());
+  return `<section class="band"><div class="wrap two">
+   <div><h2>Năm tuần gần đây</h2><p class="by">Màu ô là mức kích thích; chấm là khoảnh khắc cộng hưởng. Chạm một ngày để mở lại trang ấy.</p>
+     <div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(w=>`<span class="wd">${w}</span>`).join('')}${cells}</div>
+     <div class="legend"><span><i style="background:color-mix(in srgb,var(--d) 30%,var(--paper))"></i>dễ chịu</span><span><i style="background:color-mix(in srgb,var(--sen) 45%,var(--paper))"></i>quá tải</span>${Object.values(AX).map(a=>`<span class="${a[1]}"><i style="background:currentColor;border-radius:50%;width:9px;height:9px"></i>${a[0]}</span>`).join('')}</div>
+   </div>
+   <div><h2>Bảy ngày qua</h2><p class="by">Nhìn lại để điều chỉnh nhịp, không để chấm điểm mình</p>
+     <div class="figs"><div><b>${stims.length?(stims.reduce((a,b)=>a+b,0)/stims.length).toFixed(1):'–'}</b><span class="small muted">kích thích trung bình</span></div><div><b>${sum(x=>+x.read.min||0)}</b><span class="small muted">phút đọc</span></div><div><b>${sum(x=>x.one)}</b><span class="small muted">phút cho mình</span></div><div><b>${sum(x=>x.rest)}</b><span class="small muted">phút lặng</span></div></div>
+     <h3 style="font-size:22px;margin-top:16px">Cộng hưởng theo trục</h3>
+     ${Object.entries(AX).map(([k,a])=>`<div class="hbar ${a[1]}"><span>${a[0]}</span><div><i style="width:${ax[k]/axm*100}%"></i></div><b>${ax[k]}</b></div>`).join('')}
+     <h3 style="font-size:22px;margin-top:16px">Bánh hamburger của tuần</h3>
+     ${[['hp','Hạnh phúc','ax-h'],['rr','Chạy đua','ax-d'],['he','Hưởng thụ','ax-v'],['ni','Buông xuôi','muted']].map(([k,n,c])=>`<div class="hbar ${c}"><span>${n}</span><div><i style="width:${hamq[k]/hm*100}%"></i></div><b>${hamq[k]}</b></div>`).join('')}
+   </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+   <div class="pagehd"><h2>Các trang đã viết</h2><button class="btn alt" data-a="copyall">Chép toàn bộ nhật ký</button></div>
+   ${days.length?days.map(([k,x])=>`<div class="entry"><div><h4>${esc(longDate(k))}</h4><span class="num">${dateOf(k).getFullYear()}</span><br><button class="mini" data-day="${k}" style="margin-top:8px">Mở trang</button></div><div><div class="txt">${esc(x.page.trim().slice(0,600))}${x.page.trim().length>600?'…':''}</div>${x.grat.some(g=>g.trim())?`<p class="small muted" style="margin-top:8px">Biết ơn: ${esc(x.grat.filter(g=>g.trim()).join('; '))}</p>`:''}</div></div>`).join(''):'<p class="intro muted" style="border-top:1px solid var(--rule);padding-top:16px">Sổ còn trắng. Trang đầu tiên sẽ hiện ở đây khi bạn viết vài dòng trong mục Hôm nay.</p>'}
+  </div></section>`;
+}
+function vBooks(){
+  const p=prefs();const mins={};const quotes=[];
+  Object.keys(store.docs).filter(k=>/^\d{4}-/.test(k)).sort().reverse().forEach(k=>{const x=D(k);if(x.read.book)mins[x.read.book]=(mins[x.read.book]||0)+(+x.read.min||0);if(x.read.line.trim())quotes.push([k,x.read.book,x.read.line])});
+  const bt=id=>{const b=p.books.find(b=>b.id===id);return b?b.t:''};
+  return `<section class="band"><div class="wrap two">
+   <div><h2>Tủ sách</h2><p class="by">Kệ khởi đầu bằng những tác giả bạn yêu; hãy chỉnh trạng thái cho đúng với bạn</p>
+    <div class="row"><input class="field" id="nb-t" placeholder="Tên sách" aria-label="Tên sách"><input class="field" id="nb-a" placeholder="Tác giả" aria-label="Tác giả"><button class="btn" data-a="addbook">Thêm</button></div>
+    <div style="margin-top:14px">${p.books.map(b=>`<div class="book"><div><h4>${esc(b.t)}</h4><span class="small muted">${esc(b.a)}</span></div><span class="num">${mins[b.id]||0} phút</span><div class="row"><select data-bs="${esc(b.id)}" aria-label="Trạng thái">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${b.s===k?' selected':''}>${v}</option>`).join('')}</select><button class="x" data-delbook="${esc(b.id)}" aria-label="Xoá sách">×</button></div></div>`).join('')}</div>
+   </div>
+   <div><h2>Những câu ở lại</h2><p class="by">Chép từ ô “Một câu ở lại” mỗi ngày</p>
+    ${quotes.length?quotes.map(([k,b,l])=>`<div class="quote">${esc(l)}<small>${esc(bt(b)||'Không ghi sách')}, ${esc(longDate(k))}</small></div>`).join(''):'<p class="quote muted">Chưa có câu nào. Khi đọc xong, chép lại một câu chạm vào bạn trong mục Hôm nay.</p>'}
+   </div></div></section>`;
+}
+function vFound(){
+  const A=[
+   ['Spencer Johnson','One Minute for Yourself','Ta chăm sóc người khác tốt nhất khi biết chăm sóc chính mình. Nhiều lần trong ngày, dừng một phút để nhìn điều mình thật sự muốn và xem hành động có khớp với nó không.','Một phút cho mình','Bộ đếm 60 giây với ba câu hỏi. Mục tiêu nhẹ: ba lần mỗi ngày.'],
+   ['Tal Ben-Shahar','Happier','Hạnh phúc là sự gặp nhau của niềm vui (lợi ích bây giờ) và ý nghĩa (lợi ích về sau). Ông dùng hình ảnh bốn chiếc bánh hamburger: hưởng thụ, chạy đua, buông xuôi và hạnh phúc. Biết ơn mỗi ngày và cho phép mình được là con người.','Bánh hamburger, Ba điều biết ơn, Cho phép mình cảm thấy','Phân loại hoạt động trong ngày; nhìn lại cả tuần để dời bớt việc “chạy đua” sang ô “hạnh phúc”.'],
+   ['Ayya Khema','Being Nobody, Going Nowhere','Khổ đến từ bám giữ và từ cái tôi muốn trở thành gì đó. Buông xả và tâm từ (mettā) làm tâm nhẹ và mở. Thực tập bắt đầu từ lòng từ với chính mình.','Thiền tâm từ, Điều mình buông xuống','Năm vòng tâm từ: mình, người thương, người quen sơ, người khó thương, tất cả. Mỗi tối ghi một điều buông.'],
+   ['Thích Nhất Hạnh','An lạc từng bước chân','Hơi thở có ý thức đưa ta về giây phút hiện tại. Tiếng chuông là lời mời dừng lại. Những bài kệ ngắn giúp tâm theo kịp hơi thở.','Hơi thở chánh niệm, Chuông chánh niệm','Thở vào bốn nhịp, ra sáu nhịp theo bài kệ. Chuông reo theo khoảng bạn chọn khi trang đang mở.'],
+   ['Hartmut Rosa','Resonance','Thời hiện đại tăng tốc và muốn kiểm soát mọi thứ. Đời sống tốt là đời sống có cộng hưởng: ta rung động, thế giới đáp lại, và ta được biến đổi. Cộng hưởng có ba trục (ngang: con người; chéo: đồ vật, công việc, sách; dọc: thiên nhiên, nghệ thuật, điều thiêng liêng) và không thể ép buộc.','Cộng hưởng, Mặt hồ hôm nay','Ghi khoảnh khắc rung động theo trục. Xem tuần nào thiếu trục nào để tìm lại, nhưng không biến nó thành chỉ tiêu.'],
+   ['Elaine Aron','The Highly Sensitive Person','Khoảng 15–20% người có hệ thần kinh nhạy cảm cao: xử lý sâu, dễ quá tải, cảm xúc mạnh, nhận ra điều tinh tế. Mỗi người có một mức kích thích tối ưu; thời gian nghỉ là nhu cầu, không phải xa xỉ.','Nhiệt kế kích thích, Thời gian lặng, Khi quá tải','Đo mức 0–10 vài lần mỗi ngày. Trên 7, app đưa gợi ý hạ kích thích; mặt hồ cũng gợn sóng.'],
+   ['Ilse Sand','Highly Sensitive People in an Insensitive World','Người nhạy cảm hay đặt chuẩn quá cao, ôm trách nhiệm quá mức và khó nói không. Biết giới hạn, lên kế hoạch nghỉ giữa các cuộc gặp và nói thẳng nhu cầu giúp giữ năng lượng.','Năng lượng xã hội, Câu nói không','Đặt ngân sách cuộc gặp mỗi ngày; khi vượt, app nhắc dời lịch. Có sẵn câu từ chối nhẹ nhàng để chép.']];
+  const R=[['Thức dậy','Ba hơi thở với bài kệ trước khi cầm điện thoại. Đo nhiệt kế kích thích lần đầu.'],['Đầu ngày','Nhìn lịch, cộng điểm năng lượng xã hội. Nếu vượt ngân sách, dời một việc hoặc chuẩn bị lối về sớm.'],['Trong ngày','Bật chuông mỗi 45 phút. Ba lần “Một phút cho mình”, nhất là trước và sau một cuộc gặp đông người.'],['Chiều','Mười lăm đến ba mươi phút lặng: đi bộ, trà, không màn hình. Đo lại kích thích.'],['Tối','Đọc ít nhất 20 phút. Viết trang nhật ký, ba điều biết ơn, khoảnh khắc cộng hưởng, một điều buông. Kết thúc bằng tâm từ.'],['Cuối tuần','Một ngày làm biếng không lịch hẹn. Xem lại bảy ngày qua trong mục Nhật ký: trục cộng hưởng nào đang vắng, ô hamburger nào đang đầy.']];
+  return `<section class="band"><div class="wrap">
+   <h2>Nền tảng của cuốn sổ</h2>
+   <p class="intro">Sổ Lặng không đo năng suất. Nó giúp một người hướng nội, nhạy cảm và yêu sách giữ ba điều cân bằng: <b>kích thích vừa đủ</b> (Aron, Sand), <b>sự hiện diện</b> (Thích Nhất Hạnh, Ayya Khema, Spencer Johnson) và <b>những mối liên hệ có ý nghĩa</b> (Ben-Shahar, Rosa). Mỗi công cụ dưới đây lấy từ tư tưởng của một tác giả; các câu trích trong app là ý được diễn lại, không phải nguyên văn.</p>
+   <div class="authors" style="margin-top:24px">${A.map(a=>`<div class="au"><div><h3>${esc(a[0])}</h3><p class="by">${esc(a[1])}</p></div><p>${esc(a[2])}</p><div class="tool"><b>${esc(a[3])}</b>${esc(a[4])}</div></div>`).join('')}</div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+   <div><h2>Nhịp một ngày đề xuất</h2><p class="by">Gợi ý để bắt đầu, không phải luật. Bỏ bớt khi thấy nặng.</p>
+    <ol class="sched">${R.map(r=>`<li><time>${esc(r[0])}</time><span>${esc(r[1])}</span></li>`).join('')}</ol></div>
+   <div><h2>Ba nguyên tắc khi dùng</h2><p class="by">Để cuốn sổ không trở thành thêm một áp lực</p>
+    <ol class="sched"><li><time>Đủ</time><span>Không có ô nào bắt buộc. Một ngày chỉ viết một dòng cũng là một ngày trọn vẹn (Ben-Shahar, Sand).</span></li><li><time>Chậm</time><span>Không có chuỗi ngày, không huy hiệu, không thông báo. Tốc độ là thứ Rosa khuyên ta bớt lại.</span></li><li><time>Riêng</time><span>Trang viết chỉ thuộc về bạn. Dữ liệu được lưu trong vùng riêng của tài khoản, không ai khác đọc được.</span></li></ol></div>
+  </div></section>`;
+}
+
+/* ---------- today helpers ---------- */
+const hq=h=>h.p&&h.m?'hp':h.m?'rr':h.p?'he':'ni';
+function drawLake(){
+  const s=$('#lake');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const d=D(cur);const cx=W/2,cy=H/2+6;const R=Math.max(60,Math.min(H/2-34,(W/2-(W<420?95:118))/0.87));
+  const stim=d.stim==null?3:d.stim;const amp=Math.max(0,stim-5)*1.6;const done=checks(d).reduce((a,c)=>a+c[1],0);
+  const n=3+Math.round(done);const hi=stim>=7;
+  const ring=(r,a,k,ph)=>{let p='';for(let i=0;i<=120;i++){const t=i/120*2*Math.PI;const rr=r+a*Math.sin(k*t+ph);p+=(i?'L':'M')+(cx+rr*Math.cos(t)).toFixed(1)+' '+(cy+rr*Math.sin(t)).toFixed(1)}return p+'Z'};
+  let g='';for(let i=0;i<n;i++){const r=R*(i+1)/n;g+=`<path d="${ring(r,amp*(0.4+i/n),7+i*2,i)}" fill="none" stroke="${hi?'var(--sen)':'var(--d)'}" stroke-width="${i===n-1?2:1.4}" opacity="${(0.85-i/n*0.55).toFixed(2)}"/>`}
+  const ang={h:-90,d:30,v:150};let axes='',dots='';
+  const lab=W<420?{h:'Người',d:'Sách',v:'Tự nhiên'}:{h:'Con người',d:'Sách & việc',v:'Thiên nhiên'};
+  for(const k in ang){const a=ang[k]*Math.PI/180,c=AX[k][2];const ex=cx+R*Math.cos(a),ey=cy+R*Math.sin(a);
+    axes+=`<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${c}" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>`;
+    const items=d.res.filter(r=>r.a===k);const lx=cx+(R+12)*Math.cos(a),ly=cy+(R+12)*Math.sin(a)+(k==='h'?-2:14);
+    axes+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${k==='h'?'middle':k==='d'?'start':'end'}" font-size="14" fill="${c}" font-family="Be Vietnam Pro, sans-serif" font-weight="600">${lab[k]} ${items.length}</text>`;
+    items.slice(0,6).forEach((it,j)=>{const r=R*(0.3+j*0.13);const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="none" stroke="${c}" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${c}"><title>${esc(it.t)}</title></circle>`})}
+  s.innerHTML=`<g class="rip" style="transform-origin:${cx}px ${cy}px">${g}</g>${axes}${dots}<circle cx="${cx}" cy="${cy}" r="16" fill="var(--band)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="13" fill="#f4f1ff" font-family="Be Vietnam Pro, sans-serif">mình</text>`;
+  $('#lakecap').textContent=d.stim==null?'Mặt hồ hôm nay. Mỗi việc chăm sóc bản thân thêm một vòng sóng; mỗi khoảnh khắc cộng hưởng là một chấm sáng.':d.stim<=6?(d.res.length?'Mặt hồ lặng, có những điểm sáng. Một ngày đang được sống.':'Mặt hồ lặng. Vẫn còn chỗ cho một khoảnh khắc cộng hưởng.'):'Mặt hồ đang dậy sóng. Đây là lúc cho thời gian lặng.';
+}
+const lastOn={};
+function refresh(){
+  if(view()!=='hom-nay')return;const d=D(cur),p=prefs();
+  $('#checks').innerHTML=checks(d).map(c=>`<li><span class="dot ${c[1]>=1?'ok':c[1]>0?'half':''}"></span><span>${c[0]}</span><span class="num">${c[2]}</span><span>${c[3]}</span></li>`).join('');
+  $('#wc').textContent=d.page.trim()?d.page.trim().split(/\s+/).length+' chữ':'';
+  const z=zone(d.stim);$('#zone').textContent=z[0];$('#stimv').textContent=d.stim??'chưa đo';$('#restv').textContent=d.rest;
+  $('#ideas').innerHTML=z[1]?`<ul class="list" style="margin:0 0 6px">${REST_IDEAS.slice(doy(cur)%4,doy(cur)%4+3).map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul>`:'';
+  $('#reslist').innerHTML=d.res.map((r,i)=>`<li><span class="tag ${AX[r.a][1]}">${AX[r.a][0]}</span><span>${esc(r.t)}</span><button class="x" data-del="res" data-i="${i}" aria-label="Xoá">×</button></li>`).join('')||'<li class="muted small"><span>Chưa ghi khoảnh khắc nào hôm nay.</span></li>';
+  const Q={hp:[],rr:[],he:[],ni:[]};d.ham.forEach((h,i)=>Q[hq(h)].push(`<div><span>${esc(h.t)}</span><button class="x" data-del="ham" data-i="${i}" aria-label="Xoá">×</button></div>`));
+  $('#ham').innerHTML=`<span></span><span class="lab">Vui lúc này</span><span class="lab">Chưa vui</span><span class="lab vl">Có ý nghĩa</span><div class="q best"><b>Hạnh phúc</b>${Q.hp.join('')}</div><div class="q"><b>Chạy đua</b>${Q.rr.join('')}</div><span class="lab vl">Chưa ý nghĩa</span><div class="q"><b>Hưởng thụ</b>${Q.he.join('')}</div><div class="q"><b>Buông xuôi</b>${Q.ni.join('')}</div>`;
+  const used=d.en.reduce((a,e)=>a+e.c,0);const m=$('#enm');m.classList.toggle('over',used>p.budget);m.firstElementChild.style.width=Math.min(used/p.budget,1)*100+'%';
+  $('#ent').textContent=used>p.budget?`Đã dùng ${used}/${p.budget}. Vượt ngân sách: dời một việc, hoặc báo trước rằng bạn sẽ về sớm.`:`Đã dùng ${used}/${p.budget} điểm năng lượng.`;
+  $('#enlist').innerHTML=d.en.map((e,i)=>`<li><span>${esc(e.t)}</span><span class="num">${['','Nhẹ','Vừa','Nặng'][e.c]}</span><button class="x" data-del="en" data-i="${i}" aria-label="Xoá">×</button></li>`).join('');
+  drawLake();
+}
+
+/* ---------- practice ---------- */
+let ac=null,bellT=null,bellAt=0,br=null,mt=null,mi=0;
+function bell(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;[[1,.5],[2.4,.22],[3.9,.12],[5.6,.06]].forEach(([m,g])=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=196*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*.45,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+7/Math.sqrt(m));o.connect(v).connect(ac.destination);o.start(t);o.stop(t+7.5)})}catch(e){}}
+function bellTick(){const el=$('#bellnext');if(el)el.textContent=bellT?'Lần chuông tới: '+new Date(bellAt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'Chuông đang tắt.'}
+function startBell(){const m=+($('#bellmin')?.value||45);const p=prefs();p.bellMin=m;put('prefs',p);clearInterval(bellT);bellAt=Date.now()+m*6e4;bellT=setInterval(()=>{if(Date.now()>=bellAt){bell();$('#bellbox').hidden=false;bellAt=Date.now()+m*6e4;bellTick()}},5000);bellTick()}
+function breathStep(){if(!br)return;const orb=$('#orb'),ga=$('#gatha');if(!orb){br=null;return}
+  const inh=br.ph%2===0;orb.style.transitionDuration=inh?'4s':'6s';orb.classList.toggle('in',inh);ga.textContent=GATHA[br.ph%4];
+  br.to=setTimeout(()=>{if(!inh){br.n++;$('#bcount').textContent=`Lần này: ${br.n} hơi thở`}br.ph++;breathStep()},inh?4000:6000)}
+function stopBreath(){if(!br)return;clearTimeout(br.to);const n=br.n;br=null;if(n){const k=todayKey(),d=D(k);d.breath+=n;put(k,d)}
+  const o=$('#orb');if(o){o.classList.remove('in');$('#gatha').textContent=n?`Bạn vừa trở về với ${n} hơi thở.`:'Mời bạn ngồi yên, lưng thẳng, vai buông';$('#bcount').textContent=`Hôm nay: ${D(todayKey()).breath} hơi thở`;$('#bbtn').textContent='Bắt đầu thở'}}
+function minute(){const b=$('#mbtn');if(mt){clearInterval(mt);mt=null;b.textContent='Bắt đầu một phút';setRing(60);return}
+  let s=60;b.textContent='Dừng';setRing(60);$('#mq').textContent=ONE_Q[0];
+  mt=setInterval(()=>{s--;setRing(s);if(s%20===0&&s>0)$('#mq').textContent=ONE_Q[(60-s)/20];if(s<=0){clearInterval(mt);mt=null;const k=todayKey(),d=D(k);d.one++;put(k,d);b.textContent='Thêm một phút nữa';$('#mq').textContent=`Cảm ơn bạn đã dành một phút cho mình. Hôm nay: ${d.one} lần.`;bell()}},1000)}
+function setRing(s){const r=$('#mring');if(!r)return;r.setAttribute('stroke-dashoffset',(540.4*(1-s/60)).toFixed(1));$('#msec').textContent=s}
+function metta(){const st=$('#msteps');if(!st)return;st.innerHTML=METTA.map((_,i)=>`<i class="${i<=mi?'on':''}"></i>`).join('');$('#mwho').textContent=`Vòng ${mi+1} trên 5: ${METTA[mi][0]}`;$('#mtext').textContent=METTA[mi][1]}
+
+/* ---------- render & routing ---------- */
+function render(){
+  const v=view();stopBreath();if(mt){clearInterval(mt);mt=null}
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#dlabel').textContent=longDate(cur)+(cur===todayKey()?'':', '+dateOf(cur).getFullYear());
+  $('#next').disabled=cur>=todayKey();$('#tday').hidden=cur===todayKey();
+  $('.dnav').style.visibility=v==='hom-nay'?'visible':'hidden';
+  $('#main').innerHTML=v==='hom-nay'?vToday():v==='thuc-hanh'?vPractice():v==='nhat-ky'?vArchive():v==='tu-sach'?vBooks():vFound();
+  if(v==='hom-nay')refresh();if(v==='thuc-hanh'){metta();bellTick()}
+}
+const shift=n=>{const d=dateOf(cur);d.setDate(d.getDate()+n);const k=keyOf(d);if(k<=todayKey()){cur=k;render()}};
+$('#prev').onclick=()=>shift(-1);$('#next').onclick=()=>shift(1);$('#tday').onclick=()=>{cur=todayKey();render()};
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+const lakeRO=new ResizeObserver(()=>drawLake());
+new MutationObserver(()=>{const b=$('#lakebox');if(b&&!b.dataset.o){b.dataset.o=1;lakeRO.observe(b)}}).observe($('#main'),{childList:true});
+
+document.addEventListener('input',e=>{
+  const el=e.target;if(el.id==='f-bud'){const p=prefs();p.budget=Math.max(1,Math.min(15,+el.value||5));put('prefs',p);refresh();return}
+  const f=el.dataset.f;if(!f)return;const d=D(cur);
+  if(f==='page')d.page=el.value;else if(f==='stim')d.stim=+el.value;else if(f.startsWith('grat'))d.grat[+f[4]]=el.value;
+  else if(f==='book')d.read.book=el.value;else if(f==='min')d.read.min=Math.max(0,+el.value||0);else if(f==='line')d.read.line=el.value;else d[f]=el.value;
+  put(cur,d);refresh();
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.bs){const p=prefs();const b=p.books.find(b=>b.id===el.dataset.bs);if(b){b.s=el.value;put('prefs',p)}}if(el.id==='bellmin'&&bellT)startBell()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['f-res','f-ham','f-en','nb-a'].includes(e.target.id)){e.preventDefault();act({res:'addres',ham:'addham',en:'adden',a:'addbook'}[e.target.id.split('-')[1]])}});
+function act(a,el){
+  const d=D(cur);
+  if(a==='addres'){const t=$('#f-res').value.trim();if(!t)return;const ax=document.querySelector('#axes [aria-pressed=true]').dataset.ax;d.res.push({a:ax,t});put(cur,d);$('#f-res').value='';refresh()}
+  else if(a==='addham'){const t=$('#f-ham').value.trim();if(!t)return;d.ham.push({t,p:$('#hp').getAttribute('aria-pressed')==='true',m:$('#hm').getAttribute('aria-pressed')==='true'});put(cur,d);$('#f-ham').value='';refresh()}
+  else if(a==='adden'){const t=$('#f-en').value.trim();if(!t)return;d.en.push({t,c:+$('#f-enc').value});put(cur,d);$('#f-en').value='';refresh()}
+  else if(a==='rest15'||a==='rest-15'){const k=view()==='hom-nay'?cur:todayKey(),x=D(k);x.rest=Math.max(0,x.rest+(a==='rest15'?15:-15));put(k,x);refresh();if(el&&view()!=='hom-nay')el.textContent='Đã ghi, tổng '+x.rest+' phút'}
+  else if(a==='read10'){d.read.min=(+d.read.min||0)+10;put(cur,d);const m=$('#f-min');if(m)m.value=d.read.min;refresh()}
+  else if(a==='addbook'){const t=$('#nb-t').value.trim();if(!t)return;const p=prefs();p.books.push({id:'b'+Date.now().toString(36),t,a:$('#nb-a').value.trim(),s:'muon'});put('prefs',p);render()}
+  else if(a==='breath'){if(br){stopBreath()}else{br={n:0,ph:0};$('#bbtn').textContent='Dừng và ghi lại';breathStep()}}
+  else if(a==='minute')minute();
+  else if(a==='bell'){if(bellT){clearInterval(bellT);bellT=null;el.textContent='Bật chuông';bellTick()}else{bell();startBell();el.textContent='Tắt chuông'}}
+  else if(a==='ring')bell();
+  else if(a==='mnext'){mi=(mi+1)%5;metta()}else if(a==='mprev'){mi=(mi+4)%5;metta()}
+  else if(a==='copyall'){const txt=Object.keys(store.docs).filter(k=>/^\d{4}-/.test(k)).sort().map(k=>{const x=D(k);return [longDate(k)+' '+k.slice(0,4),x.page.trim(),x.grat.some(g=>g.trim())?'Biết ơn: '+x.grat.filter(g=>g.trim()).join('; '):'',x.res.length?'Cộng hưởng: '+x.res.map(r=>r.t).join('; '):'',x.read.line.trim()?'Câu ở lại: '+x.read.line.trim():''].filter(Boolean).join('\n')}).join('\n\n');
+    navigator.clipboard.writeText(txt).then(()=>{el.textContent='Đã chép vào bộ nhớ tạm'},()=>{el.textContent='Trình duyệt không cho chép'})}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.ax){document.querySelectorAll('#axes .chip').forEach(c=>c.setAttribute('aria-pressed',c===t));return}
+  if(t.id==='hp'||t.id==='hm'){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');return}
+  if(t.dataset.del){const d=D(cur);d[t.dataset.del].splice(+t.dataset.i,1);put(cur,d);refresh();return}
+  if(t.dataset.day){cur=t.dataset.day;if(view()==='hom-nay')render();else location.hash='hom-nay';return}
+  if(t.dataset.delbook){const p=prefs();p.books=p.books.filter(b=>b.id!==t.dataset.delbook);put('prefs',p);render();return}
+  if(t.dataset.copy!=null){navigator.clipboard.writeText(SAYS[+t.dataset.copy]).then(()=>{t.textContent='Đã chép'},()=>{t.textContent='Không chép được'});return}
+  if(t.id==='bellok'){$('#bellbox').hidden=true;return}
+  if(t.dataset.a==='gomin'){setTimeout(()=>{const b=$('#mbtn');if(b){b.scrollIntoView({block:'center'});b.focus()}},60);return}
+  if(t.dataset.a){act(t.dataset.a,t)}
+});
+render();
+connect();
+}
+</script>
+</body>
+</html>
