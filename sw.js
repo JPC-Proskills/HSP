@@ -1,5 +1,5 @@
 /* Lowkeys service worker: offline-first, refreshes files in the background */
-const CACHE='lowkeys-v4.1.0';
+const CACHE='lowkeys-v4.3.0';
 const ASSETS=[
   './','index.html','app.css','app.js','content.js','quotes.js','vendor/matter.min.js','manifest.webmanifest','fonts/fonts.css',
   'icons/icon.svg','icons/icon-192.png','icons/icon-512.png','icons/maskable-192.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png',
