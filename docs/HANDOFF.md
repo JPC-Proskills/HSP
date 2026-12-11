@@ -1,0 +1,31 @@
+# Ghi chú bàn giao (cho phiên làm việc tiếp theo)
+
+Bản hiện tại: **4.1.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.1.0`).
+
+## Cách làm việc đã thống nhất
+- Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
+- Mỗi lần sửa: tăng `VERSION` và `CACHE` (ví dụ 4.1.1), cập nhật mục "Mới trong bản …" trong `README.md`.
+- Chữ trong app luôn song ngữ qua `t('vi','en')` hoặc cặp `[vi,en]` trong `content.js`. Kiểm tra lại chế độ tiếng Anh sau mỗi lần thêm chữ.
+- Trích dẫn ghi rõ nguyên văn (`st:'v'`) hay diễn ý (`st:'p'`); thiền ngữ là `st:'z'`, có `we` (nguồn tiếng Anh) và `mo` (hình minh hoạ).
+
+## Cấu trúc nhanh
+- `app.js` là một khối `{ … }` duy nhất (biến không truy cập được từ `window`).
+  - Màn hình: `V.<tên>(arg)` trả về `{t, o, i, b, cls, fab, m}`.
+  - Thao tác: `ACT` / `ACT2` (`data-act`), `SEG` (`data-seg`), `FIELD` (`data-f`, `data-fi`).
+  - `PARENT` quyết định tab cha.
+- **Danh mục công cụ:** `calmGroups()` và `thinkGroups()` là nguồn duy nhất cho tab Lắng, tab Suy ngẫm và bảng chọn lối tắt trên Hôm nay (`prefs.pins`, tối đa 4).
+- **Luồng tự chuyển:** `flowV({t,o,i,steps,vis,onStep,onDone})`, dùng cho Thiền tâm từ, Tự thương mình, Thả lỏng cơ.
+- **Xếp đá:** `V.cairn`, tải `vendor/matter.min.js` khi mở.
+- **Icon:** chuỗi `ICONS` trong `app.js` được dựng lại từ gói `@material-symbols/svg-400` (rounded) bằng một script quét tên icon trong mã. Khi thêm icon mới, cần dựng lại.
+- **Dữ liệu:** localStorage khoá `solang:v1`; `prefs` có `pal, mode, lang, pins, myq, qed, books, v`.
+
+## Kiểm thử đã dùng
+- Chạy `python3 -m http.server 8765` ở thư mục gốc, rồi dùng Playwright với thiết bị Pixel 7.
+- Bắt lỗi qua `pageerror` và console error, chụp ảnh từng màn.
+- Quét chế độ tiếng Anh: tìm ký tự có dấu tiếng Việt trong `#view`.
+
+## Ý tưởng đang chờ người dùng chọn
+- Công cụ có nghiên cứu: Đi dạo kinh ngạc (awe walk), Viết biểu cảm 4 ngày (Pennebaker), Hẹn giờ để lo, Quét cơ thể, Thưởng thức chậm (savoring).
+- Người dùng sẽ dùng thử rồi tinh gọn bớt công cụ.
+- Cần người dùng thử trên máy thật: kéo đá, lật thẻ trích dẫn, độ rung, thời gian tự chuyển (hiện tối thiểu 3 giây, câu dài tối đa 9 giây).
+- Nên đối chiếu chữ Hán của các bài kệ Việt Nam và Hàn Quốc trong `quotes.js` với bản in. Nên kiểm tra lại các trích dẫn nguyên văn Marcus 4.49, Enchiridion 11 và 43, Seneca thư 7.
