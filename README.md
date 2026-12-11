@@ -25,7 +25,7 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 
 ### Trải nghiệm như app thật
 - Thanh điều hướng nổi theo Material 3, gồm bốn mục: Hôm nay, Lắng, Suy ngẫm và Sổ. Thanh thấp, hơi trong để thấy lớp mờ phía dưới, và tự ẩn khi cuộn xuống.
-- Màu thanh trạng thái đổi theo giao diện đang chọn (Mực tím, Sương xanh, Editorial; sáng hoặc tối). Màu khi mở app từ màn hình chính là nền giấy của Editorial. Trên iPhone, thanh trạng thái của app đã cài có thể giữ màu mặc định của iOS.
+- Màu thanh trạng thái đổi theo giao diện đang chọn (Mực tím, Sương xanh, Editorial, Đất nung; sáng hoặc tối). Màu khi mở app từ màn hình chính là nền giấy của Editorial. Trên iPhone, thanh trạng thái của app đã cài có thể giữ màu mặc định của iOS.
 - Mỗi màn hình là một hoạt động. Nút Back của điện thoại quay lại màn hình trước, và cũng đóng bảng hoặc hộp thoại đang mở.
 - Tắt kéo xuống để tải lại trang, tắt chọn chữ và tắt menu nhấn giữ (vẫn gõ được trong ô nhập). Màn hình được giữ sáng khi đang thở hoặc đếm một phút.
 - Font chữ: Nunito cho tiêu đề, Be Vietnam Pro cho nội dung, Lora cho trang viết và trích dẫn. Font được đóng gói sẵn để dùng khi offline.
@@ -35,7 +35,7 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | Tệp | Vai trò |
 |---|---|
 | `index.html` | Khung ứng dụng |
-| `app.css` | Giao diện Material 3 với ba bảng màu (Mực tím `#5b4bb0`, Sương xanh `#4f6f9f`, Editorial giấy ấm với nâu trầm và xanh xô thơm), mỗi bảng có sáng và tối; hiệu ứng chuyển cảnh |
+| `app.css` | Giao diện Material 3 với bốn bảng màu (Mực tím `#5b4bb0`, Sương xanh `#4f6f9f`, Editorial giấy ấm với nâu trầm và xanh xô thơm, Đất nung `#D97757` với Pampas `#F4F3EE`, Cloudy `#B1ADA1`, xanh `#6A9BCC` và `#788C5D`), mỗi bảng có sáng và tối; hiệu ứng chuyển cảnh |
 | `app.js` | Toàn bộ logic: điều hướng, các màn hình, mô phỏng, lưu trữ. Âm thanh nền được tổng hợp bằng WebAudio ngay trên máy (mưa, sóng, bếp củi, đêm vườn, tiếng nâu, chuông chùa xa), không cần tệp âm thanh |
 | `content.js` | Nội dung song ngữ Việt và Anh: câu hỏi, bài kệ, sáu chiếc nón, ống kính, nguồn gốc từng công cụ |
 | `quotes.js` | Trích dẫn theo từng cuốn sách, bản gốc tiếng Anh kèm bản dịch, ghi rõ nguyên văn hay diễn ý |
@@ -47,6 +47,17 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v3.1.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
+
+## Mới trong bản 3.2
+
+- **Giao diện Đất nung (Clay):** chữ serif như Editorial, màu chính cam đất `#D97757`, nền trắng và trắng ngà Pampas `#F4F3EE`, trung tính Cloudy `#B1ADA1`, accent phụ xanh dương `#6A9BCC`, accent cấp ba xanh lá `#788C5D`. Chế độ tối dùng nền đen.
+- **Kho trích dẫn:** vào **Sổ → Tủ sách → Trích dẫn và câu ở lại**, hoặc chạm ⋯ trên thẻ trích dẫn ở trang Hôm nay.
+  - Tự thêm câu: lời trích, bản dịch hoặc dòng thứ hai, người viết, sách hoặc nguồn, trang. Chọn loại: nguyên văn, diễn ý hoặc ghi chú. Câu mới hiện ngay trên trang Hôm nay và sau đó luân phiên ngẫu nhiên cùng các câu khác.
+  - Sửa mọi câu có sẵn trong app (bản gốc, bản dịch, người viết, sách, trang), ẩn câu khỏi trang Hôm nay, hoặc khôi phục bản gốc bất cứ lúc nào.
+  - Câu bạn thêm cho một cuốn sách có trong Tủ sách sẽ hiện trong trang của cuốn sách đó. Mọi thứ nằm trong tệp sao lưu.
+- **SOS:** mặc định không phát âm thanh (bật tiếng mưa bằng nút loa ở góc trên). Ở bước 5-4-3-2-1, chạm vào bất kỳ đâu trên màn hình để đếm.
+- **Bàn trộn giác quan:** chữ không còn đè lên các vòng tròn; con số trên mỗi thanh luôn đọc được.
+- Ô "Kích thích" ở trang Hôm nay đổi tên thành **Tender**.
 
 ## Mới trong bản 3.1
 
@@ -110,7 +121,7 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 
 Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện lại khi cuộn lên.
 
-- **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu), mặt hồ với nút **Quá tải?**, thẻ **Lowkey moves** để đánh dấu nhanh, sáu ô hoạt động: Viết, Kích thích (bàn trộn), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
+- **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu, nút ⋯ để sửa câu đang hiện hoặc thêm câu mới), mặt hồ với nút **Quá tải?**, thẻ **Lowkey moves** để đánh dấu nhanh, sáu ô hoạt động: Viết, Tender (bàn trộn giác quan), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
 - **Lắng**, chia ba nhóm:
   - *Khi quá tải:* SOS hạ nhiệt, Bình lắng, Bầu trời.
   - *Thở và có mặt:* Hơi thở (bốn nhịp, vòng tròn phẳng), Thiền sỏi, Một phút cho mình, Trà chậm, Thiền tâm từ.
@@ -118,7 +129,7 @@ Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện 
 - **Suy ngẫm:** Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn, cùng các phong bì đang chờ và các buổi gần đây.
 - **Sổ:** hai phần **Nhật ký** (lịch tháng, xem lại từng ngày, bảy ngày qua) và **Tủ sách** (phiên đọc có tiếng mưa, trích dẫn song ngữ của từng cuốn, câu ở lại của bạn).
 - Mỗi công cụ có nút ⓘ giải thích vì sao có công cụ đó.
-- **Cài đặt:** ba giao diện (Mực tím, Sương xanh, Editorial), sáng/tối/theo máy, tiếng Việt hoặc tiếng Anh, ngân sách năng lượng, hộp xoa dịu, sao lưu và khôi phục.
+- **Cài đặt:** bốn giao diện (Mực tím, Sương xanh, Editorial, Đất nung), sáng/tối/theo máy, tiếng Việt hoặc tiếng Anh, ngân sách năng lượng, hộp xoa dịu, sao lưu và khôi phục.
 
 ### Về trích dẫn
 
