@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.1.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.1.0`).
+Bản hiện tại: **4.2.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.2.0`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -17,6 +17,10 @@ Bản hiện tại: **4.1.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Luồng tự chuyển:** `flowV({t,o,i,steps,vis,onStep,onDone})`, dùng cho Thiền tâm từ, Tự thương mình, Thả lỏng cơ.
 - **Xếp đá:** `V.cairn`, tải `vendor/matter.min.js` khi mở.
 - **Icon:** chuỗi `ICONS` trong `app.js` được dựng lại từ gói `@material-symbols/svg-400` (rounded) bằng một script quét tên icon trong mã. Khi thêm icon mới, cần dựng lại.
+- **Âm thanh hoạt động:** view trả về `snd:true` thì có nút loa (`sndBtn`) và `SO` là khoá hoạt động. Gọi `sfx('pluck'|'sparkle'|'whoosh'|'drop'|'knock'|'breath'|'pour'|'bell'|'done', …)`; `scrub()` cho tiếng cọ liên tục. Tắt riêng lưu ở `prefs.mute`. `bellTone` cũng tự im khi hoạt động đang tắt (trừ chuông chánh niệm).
+- **Giọng đọc:** `say(textEn)` dùng Web Speech, giọng trong `prefs.voice`, tốc độ `prefs.vrate`. Bước trong `flowV` có `en` thì được đọc, và chờ đọc xong mới chuyển. `hush()` khi đổi màn hình.
+- **Sổ:** `tlHtml()` dựng dòng thời gian, `tlReveal()` hiện dần bằng IntersectionObserver.
+- **Lưu ý thứ tự:** `ACT2/SEG2/FIELD2` khai báo giữa file; mọi `Object.assign(ACT2…)` ở cấp ngoài phải đặt sau dòng đó.
 - **Dữ liệu:** localStorage khoá `solang:v1`; `prefs` có `pal, mode, lang, pins, myq, qed, books, v`.
 
 ## Kiểm thử đã dùng
@@ -25,6 +29,8 @@ Bản hiện tại: **4.1.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - Quét chế độ tiếng Anh: tìm ký tự có dấu tiếng Việt trong `#view`.
 
 ## Ý tưởng đang chờ người dùng chọn
+- Theo Lenoir (Du bonheur) và Hygge: Vườn ba luống của Épicure, Góc hyggekrog, Thuỷ triều Spinoza, Nếm gấp đôi (Montaigne), Chén lagom, Cửa sổ khí trời (friluftsliv). Chi tiết ở `docs/lenoir-hygge.md`.
+- Cần thử trên máy thật: giọng đọc (máy có giọng tiếng Anh nào), âm lượng các hiệu ứng, lướt tay trên các từ ở Gọi tên cảm xúc.
 - Công cụ có nghiên cứu: Đi dạo kinh ngạc (awe walk), Viết biểu cảm 4 ngày (Pennebaker), Hẹn giờ để lo, Quét cơ thể, Thưởng thức chậm (savoring).
 - Người dùng sẽ dùng thử rồi tinh gọn bớt công cụ.
 - Cần người dùng thử trên máy thật: kéo đá, lật thẻ trích dẫn, độ rung, thời gian tự chuyển (hiện tối thiểu 3 giây, câu dài tối đa 9 giây).

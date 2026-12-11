@@ -45,9 +45,42 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | `fonts/` | Nunito, Lora, Be Vietnam Pro, Newsreader (latin và tiếng Việt) |
 | `vendor/matter.min.js` | Thư viện vật lý matter.js 0.20 (MIT) cho trò Xếp đá, chỉ tải khi mở trò chơi |
 
-Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4.1.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
+Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4.2.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
+
+## Mới trong bản 4.2
+
+- **Âm thanh đi cùng hình ảnh:**
+  - Tiếng động nhẹ được tạo ngay trên máy, không cần tệp âm thanh. Ví dụ:
+    - Hạt cát trong Bình lắng leng keng khi khuấy và khi lắng xuống.
+    - Hơi thở có tiếng gió vào ra.
+    - Mây tan có tiếng gió thoảng.
+    - Đá chạm nhau trong Xếp đá.
+    - Sỏi rơi xuống mặt hồ Cộng hưởng.
+    - Mỗi ô Hamburger có nốt riêng.
+    - Bút lông có tiếng sột soạt khi vẽ Ensō.
+  - Âm thanh bật sẵn. Nút loa ở góc trên mỗi hoạt động bật hoặc tắt âm thanh riêng cho hoạt động đó.
+- **Giọng đọc tiếng Anh:**
+  - Các câu hướng dẫn được đọc chậm bằng giọng tiếng Anh có sẵn trên máy: Thiền tâm từ, Tự thương mình, Thả lỏng cơ, Hơi thở, Thiền sỏi, Trà chậm, Một phút cho mình, SOS, Thiền ngữ, Nhìn từ trên cao, Nán lại, Khoảng ngập ngừng.
+  - Vào **Cài đặt → Âm thanh và giọng đọc** để chọn giọng và tốc độ đọc.
+- **Tự chuyển chậm hơn:** mỗi câu dừng ít nhất 6 giây; khi giọng đọc chưa xong thì chờ đọc xong mới chuyển. Thanh thời gian ngắn lại, nằm giữa phía trên các nút.
+- **Hamburger:** bốn ô có bốn màu riêng (vàng, xanh dương, đỏ san hô, xám), mỗi ô có một hình ẩn dụ in mờ:
+  - Hạnh phúc: cây trĩu quả.
+  - Chạy đua: bánh xe chạy vòng.
+  - Hưởng thụ: cây kem đang chảy.
+  - Buông xuôi: chiếc lá trôi.
+- **Gọi tên cảm xúc:**
+  - Bốn ô theo bốn màu dễ phân biệt: đỏ, vàng, xanh dương, xanh lá.
+  - Lướt ngón tay hoặc rê chuột qua một từ để thấy một câu giải nghĩa ngắn hiện mờ bên dưới.
+- **Sổ thành dòng thời gian:**
+  - Thay cho lịch tháng: mỗi ngày có ghi chép là một chấm trên một đường dọc, hiện ra từ từ khi cuộn.
+  - Chấm càng to, ngày càng có nhiều điều được giữ. Vòng quanh chấm là số lần cộng hưởng. Màu ấm là ngày quá tải.
+  - Giữa những ngày trống hiện dòng "n ngày lặng".
+- **Ba hoạt động mới:**
+  - **Đàn mưa:** chạm để thả giọt mưa, mỗi giọt là một nốt ngũ cung nên không có nốt nào sai. Có chế độ để mưa tự rơi.
+  - **Theo đom đóm:** đặt ngón tay theo một đốm sáng chậm trong hai phút. Hợp âm ấm chỉ vang khi bạn đang đi theo nó.
+  - **Mandala cát:** vẽ một nét, nét ấy được soi gương thành 6, 8 hoặc 12 cánh. Vẽ xong thì để gió cuốn cát đi.
 
 ## Mới trong bản 4.1
 
