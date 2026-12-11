@@ -43,10 +43,46 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | `manifest.webmanifest` | Thông tin cài đặt: tên, icon, màu |
 | `icons/` | Icon launcher (thường và maskable), icon cho iOS, favicon |
 | `fonts/` | Nunito, Lora, Be Vietnam Pro, Newsreader (latin và tiếng Việt) |
+| `vendor/matter.min.js` | Thư viện vật lý matter.js 0.20 (MIT) cho trò Xếp đá, chỉ tải khi mở trò chơi |
 
-Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v3.1.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
+Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4.1.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
+
+## Mới trong bản 4.1
+
+- **Trang Hôm nay gọn hơn:**
+  - Sáu ô hoạt động cũ đã chuyển vào hai tab Lắng và Suy ngẫm.
+  - Ô có dấu **+** cho phép ghim tối đa **4 lối tắt** tới hoạt động yêu thích. Lối tắt chỉ hiện tên, không có dòng mô tả.
+  - Thẻ trích dẫn không còn nút. **Chạm vào thẻ** để lật sang câu khác như lật flashcard, hoặc vuốt sang trái, phải.
+  - Các vòng đồng tâm trên mặt hồ thở nhẹ và có sóng lan dần ra ngoài.
+- **Icon mới:** Hôm nay là khung lấy nét, Lắng là làn sóng gió. Không còn hình mang yếu tố tâm linh.
+- **Theo nghiên cứu khoa học (4 công cụ mới):**
+  - *Suy ngẫm → Theo nghiên cứu:*
+    - **Gọi tên cảm xúc:** lưới bốn ô theo Mood Meter của Marc Brackett. Gọi tên cảm xúc bằng lời làm dịu hạch hạnh nhân (Lieberman, 2007).
+    - **Nếu… thì…:** WOOP của Gabriele Oettingen, kết thúc bằng kế hoạch "Nếu… thì…" của Peter Gollwitzer (tổng hợp 94 nghiên cứu).
+  - *Lắng:*
+    - **Tự thương mình:** bài tạm dừng tự thương của Kristin Neff.
+    - **Thả lỏng cơ:** thả lỏng cơ tăng dần của Edmund Jacobson, có hình người sáng lên theo nhóm cơ.
+  - Kiểu thở **Thở dài** trong Hơi thở chánh niệm nay ghi rõ nghiên cứu của Stanford (Balban và cộng sự, 2023).
+- **Tự chuyển bước:**
+  - Thiền tâm từ, Tự thương mình và Thả lỏng cơ có thanh thời gian và tự sang bước tiếp. Mỗi bước tối thiểu khoảng 3 giây; câu dài thì lâu hơn một chút để kịp đọc.
+  - Vẫn bấm Trước, Tiếp hay Tạm dừng được bất cứ lúc nào.
+  - Hình chính và lời dẫn được căn giữa màn hình, kể cả ở Thiền sỏi, Trà chậm và Vòng Ensō.
+- **Một phút cho mình:** bỏ số giây và vòng đếm. Thay vào đó, mặt trời mọc dần trên đồi trong một phút, kèm ba câu hỏi lần lượt hiện ra.
+- **Xếp đá** (Lắng → Không gian lặng):
+  - Kéo những viên đá to nhỏ khác nhau lên bệ đá ở giữa và giữ cho khối đá không đổ. Đá có mô phỏng vật lý (thư viện matter.js, giấy phép MIT, đóng gói sẵn để chạy offline).
+  - Đá dẹt như sỏi sông và thả xuống có "hạ cánh mềm", để trò chơi nhẹ nhàng, không quá khó.
+  - Bấm **Đá mới** để có bộ đá với hình dạng khác.
+- **Thiền ngữ:**
+  - Thêm 22 câu, tổng cộng 36 câu, từ các thiền sư Việt Nam (Vạn Hạnh, Mãn Giác, Không Lộ, Trần Nhân Tông), Trung Hoa, Nhật Bản và Hàn Quốc. Có cả công án *tiếng vỗ của một bàn tay* của Bạch Ẩn.
+  - Các câu hiện theo thứ tự ngẫu nhiên: chạm vào màn hình hoặc bấm **Câu khác**.
+  - Mỗi câu có một hình minh hoạ mờ phía sau (mặt trời, chén trà, lá rơi, dấu chân, trăng trên nước, cành mai…). Câu nhiều dòng được viết thành nhiều cột dọc.
+- **Đất nung (Clay):** nền ấm và trầm hơn một chút ở cả chế độ sáng và tối.
+- **Tiếng Anh:**
+  - Sửa chỗ còn sót chữ "Hơi thở" trên trang Hôm nay.
+  - Tên sách song ngữ chỉ hiện phần tiếng Anh.
+  - Nguồn của thiền ngữ có bản tiếng Anh.
 
 ## Mới trong bản 4.0
 
@@ -124,10 +160,10 @@ Ba nguyên tắc thiết kế:
 | **Elaine Aron**, *The Highly Sensitive Person* | Khoảng 15–20% người có hệ thần kinh nhạy cảm cao (DOES: xử lý sâu, dễ quá tải, cảm xúc mạnh, nhận ra điều tinh tế). Mỗi người có một mức kích thích tối ưu, và thời gian nghỉ là nhu cầu. | **Bàn trộn giác quan** (năm thanh: ánh sáng, âm thanh, con người, màn hình, việc dở), **Thời gian lặng**, **SOS hạ nhiệt** (thở, đếm 5-4-3-2-1, hộp xoa dịu), **Âm thanh che chắn**. |
 | **Ilse Sand**, *Highly Sensitive People in an Insensitive World* | Người nhạy cảm hay đặt chuẩn quá cao, ôm trách nhiệm và khó nói không. Biết giới hạn, lên kế hoạch nghỉ và nói thẳng nhu cầu. | **Năng lượng xã hội**: ngân sách điểm cho các cuộc gặp mỗi ngày, cùng mẫu **câu nói không nhẹ nhàng** để chép. |
 | **Edward de Bono**, *Six Thinking Hats* | Khó khăn lớn nhất của tư duy là sự rối: cảm xúc, dữ kiện, lý lẽ và hy vọng cùng ùa vào một lúc. Mỗi lúc chỉ nghĩ theo một kiểu. | **Sáu chiếc nón** từng bước, ra một bản đồ sáu màu. Thêm ba công cụ chống quyết định vội: **Phòng chờ quyết định** (niêm phong, mở lại với 10-10-10), **Bản nháp nguội**, **Ống kính góc nhìn**, và **Bình lắng** để chờ tâm lắng trước khi nghĩ. |
-
 | **Marcus Aurelius, Epictetus, Seneca** (Khắc kỷ) | Phân biệt điều trong tay mình và điều ngoài tầm tay. Nhìn sự việc từ trên cao. Tập trước điều tệ nhất trong tâm trí. Trở ngại cho hành động lại thúc đẩy hành động. Tự xét mỗi tối. | **Vòng kiểm soát**, **Nhìn từ trên cao**, **Chuẩn bị điều tệ nhất**, **Chướng ngại là đường đi**, **Tự xét buổi tối**. |
 | **Byung-Chul Han**, *The Burnout Society*, *The Scent of Time* | Xã hội thành tích khiến ta tự bóc lột chính mình. Thiếu khả năng ngập ngừng, nán lại và chiêm nghiệm; thời gian mất đi "hương thơm". | **Khoảng ngập ngừng**, **Nán lại**. |
 | **Shunmyo Masuno**, *Zen: The Art of Simple Living* | Thiền nằm trong việc nhỏ hằng ngày: dọn dẹp, sắp xếp, làm chậm, mỗi lần một việc. | **Vòng Ensō**, **Dọn một góc**, **Thiền ngữ**. |
+| **Nghiên cứu tâm lý học**: Matthew Lieberman, Lisa Feldman Barrett, Marc Brackett, Gabriele Oettingen, Peter Gollwitzer, Kristin Neff, Edmund Jacobson, Balban và cộng sự (Stanford) | Gọi tên cảm xúc làm dịu vùng báo động của não. Kế hoạch "Nếu… thì…" giúp làm được điều đã định. Tự thương mình giảm lo âu và tự trách. Siết rồi thả cơ giúp cơ thể học cách buông. Thở dài theo nhịp cải thiện tâm trạng. | **Gọi tên cảm xúc**, **Nếu… thì…**, **Tự thương mình**, **Thả lỏng cơ**, kiểu thở **Thở dài**. |
 
 Mỗi câu trích ghi rõ nguyên văn hay diễn ý (xem mục *Về trích dẫn*).
 
@@ -153,13 +189,17 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 
 Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện lại khi cuộn lên.
 
-- **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu, nút ⋯ để sửa câu đang hiện hoặc thêm câu mới), mặt hồ với nút **Quá tải?**, thẻ **Lowkey moves** để đánh dấu nhanh, sáu ô hoạt động: Viết, Tender (bàn trộn giác quan), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
+- **Hôm nay:** thẻ trích dẫn (chạm để lật sang câu khác, hoặc vuốt), mặt hồ có sóng lan nhẹ với nút **Quá tải?** và một hoạt động gợi ý đổi theo ngày, thẻ **Lowkey moves**, và tối đa 4 **lối tắt** do bạn chọn bằng ô dấu +.
 - **Lắng**, chia bốn nhóm:
-  - *Khi quá tải:* Quá tải (hạ nhiệt từng bước), Bình lắng, Bầu trời.
-  - *Thở và có mặt:* Hơi thở (bốn nhịp, vòng tròn phẳng), Thiền sỏi, Một phút cho mình, Trà chậm, Thiền tâm từ.
-  - *Không gian lặng:* Vườn cát, Âm thanh che chắn, Chuông chánh niệm.
+  - *Khi quá tải:* Quá tải (hạ nhiệt từng bước), Tự thương mình, Bình lắng, Bầu trời, Tender (bàn trộn giác quan), Năng lượng xã hội.
+  - *Thở và có mặt:* Hơi thở (bốn nhịp), Thiền sỏi, Một phút cho mình, Trà chậm, Thiền tâm từ, Thả lỏng cơ.
+  - *Không gian lặng:* Vườn cát, Xếp đá, Âm thanh che chắn, Chuông chánh niệm.
   - *Chậm lại:* Khoảng ngập ngừng, Nán lại, Vòng Ensō, Dọn một góc, Thiền ngữ.
-- **Suy ngẫm:** nhóm *Trước khi quyết định* (Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn) và nhóm *Khi gặp khó* (Vòng kiểm soát, Nhìn từ trên cao, Chuẩn bị điều tệ nhất, Chướng ngại là đường đi, Tự xét buổi tối), cùng các phong bì đang chờ và các buổi gần đây.
+- **Suy ngẫm**, chia bốn nhóm, cùng các phong bì đang chờ và các buổi gần đây:
+  - *Nhìn lại ngày:* Viết, Biết ơn và buông, Cộng hưởng, Hamburger.
+  - *Trước khi quyết định:* Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn.
+  - *Khi gặp khó:* Vòng kiểm soát, Nhìn từ trên cao, Chuẩn bị điều tệ nhất, Chướng ngại là đường đi, Tự xét buổi tối.
+  - *Theo nghiên cứu:* Gọi tên cảm xúc, Nếu… thì….
 - **Sổ:** hai phần **Nhật ký** (lịch tháng, xem lại từng ngày, bảy ngày qua) và **Tủ sách** (phiên đọc có tiếng mưa, trích dẫn song ngữ của từng cuốn, câu ở lại của bạn).
 - Mỗi công cụ có nút ⓘ giải thích vì sao có công cụ đó.
 - **Cài đặt:** bốn giao diện (Mực tím, Sương xanh, Editorial, Đất nung), sáng/tối/theo máy, tiếng Việt hoặc tiếng Anh, ngân sách năng lượng, hộp xoa dịu, sao lưu và khôi phục.
