@@ -48,6 +48,26 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v3
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.0
+
+Ứng dụng không chỉ giúp cân bằng mà còn giúp **đương đầu với khó khăn**, theo các triết gia Khắc kỷ, Byung-Chul Han và thiền sư Shunmyo Masuno.
+
+- **Suy ngẫm → nhóm mới "Khi gặp khó"** (theo Epictetus, Marcus Aurelius, Seneca):
+  - **Vòng kiểm soát:** kéo từng nỗi lo (viên sỏi) vào vòng *Trong tay mình* hoặc *Ngoài tầm tay*. Viên ngoài tầm tay thì buông cho chìm xuống nước; viên trong tay thì ghi một bước nhỏ tiếp theo.
+  - **Nhìn từ trên cao:** lùi xa dần từ bàn làm việc, căn phòng, thành phố, đất nước, Trái Đất tới dải ngân hà (kéo, chụm hai ngón hoặc dùng nút).
+  - **Chuẩn bị điều tệ nhất:** gọi tên nỗi sợ, nhìn thẳng điều tệ nhất, cách phòng tránh, cách đứng dậy; đo độ nặng của nỗi sợ trước và sau.
+  - **Chướng ngại là đường đi:** dòng nước chảy vòng qua hòn đá; chọn đức tính mà trở ngại này cho mình luyện (khôn ngoan, can đảm, tử tế và công bằng, điều độ).
+  - **Tự xét buổi tối:** ba câu hỏi của Seneca, rồi tắt đèn.
+- **Lắng → nhóm mới "Chậm lại"** (theo Byung-Chul Han và Shunmyo Masuno):
+  - **Khoảng ngập ngừng:** giữ một vòng tròn 30, 60 hoặc 90 giây trước khi cầm điện thoại, trả lời hay mua; buông sớm cũng không sao.
+  - **Nán lại:** ở lại với một vật, một âm thanh hay một khung cửa, không đếm giờ.
+  - **Vòng Ensō:** vẽ một vòng tròn bằng một nét trong một hơi thở ra; các vòng gần đây được giữ lại.
+  - **Dọn một góc:** chọn một góc nhỏ, đếm ngược vài phút, dọn từng món.
+  - **Thiền ngữ:** 14 câu thiền (日日是好日, 一期一会, 喫茶去…) chữ Hán dọc, âm Hán Việt, cách đọc tiếng Nhật và nghĩa.
+- **Trích dẫn:** thêm 51 câu (23 nguyên văn, 28 diễn ý) từ *Meditations*, *Enchiridion*, *Letters from a Stoic*, *The Burnout Society*, *The Scent of Time*, *Zen: The Art of Simple Living*. Thiền ngữ cũng xuất hiện trong vòng xoay trích dẫn và trong thư viện.
+- **Tủ sách:** thêm sáu cuốn trên vào mục *Muốn đọc*.
+- **Nhật ký ngày** ghi lại vòng Ensō, những góc đã dọn và phần tự xét buổi tối.
+
 ## Mới trong bản 3.3
 
 - Trang Hôm nay gọn hơn: nút Nền tảng (ⓘ) và Cài đặt chuyển sang thẻ **Sổ**.
@@ -105,7 +125,11 @@ Ba nguyên tắc thiết kế:
 | **Ilse Sand**, *Highly Sensitive People in an Insensitive World* | Người nhạy cảm hay đặt chuẩn quá cao, ôm trách nhiệm và khó nói không. Biết giới hạn, lên kế hoạch nghỉ và nói thẳng nhu cầu. | **Năng lượng xã hội**: ngân sách điểm cho các cuộc gặp mỗi ngày, cùng mẫu **câu nói không nhẹ nhàng** để chép. |
 | **Edward de Bono**, *Six Thinking Hats* | Khó khăn lớn nhất của tư duy là sự rối: cảm xúc, dữ kiện, lý lẽ và hy vọng cùng ùa vào một lúc. Mỗi lúc chỉ nghĩ theo một kiểu. | **Sáu chiếc nón** từng bước, ra một bản đồ sáu màu. Thêm ba công cụ chống quyết định vội: **Phòng chờ quyết định** (niêm phong, mở lại với 10-10-10), **Bản nháp nguội**, **Ống kính góc nhìn**, và **Bình lắng** để chờ tâm lắng trước khi nghĩ. |
 
-Các câu trích hiện trong app là ý được diễn đạt lại theo tinh thần của tác giả, không phải nguyên văn.
+| **Marcus Aurelius, Epictetus, Seneca** (Khắc kỷ) | Phân biệt điều trong tay mình và điều ngoài tầm tay. Nhìn sự việc từ trên cao. Tập trước điều tệ nhất trong tâm trí. Trở ngại cho hành động lại thúc đẩy hành động. Tự xét mỗi tối. | **Vòng kiểm soát**, **Nhìn từ trên cao**, **Chuẩn bị điều tệ nhất**, **Chướng ngại là đường đi**, **Tự xét buổi tối**. |
+| **Byung-Chul Han**, *The Burnout Society*, *The Scent of Time* | Xã hội thành tích khiến ta tự bóc lột chính mình. Thiếu khả năng ngập ngừng, nán lại và chiêm nghiệm; thời gian mất đi "hương thơm". | **Khoảng ngập ngừng**, **Nán lại**. |
+| **Shunmyo Masuno**, *Zen: The Art of Simple Living* | Thiền nằm trong việc nhỏ hằng ngày: dọn dẹp, sắp xếp, làm chậm, mỗi lần một việc. | **Vòng Ensō**, **Dọn một góc**, **Thiền ngữ**. |
+
+Mỗi câu trích ghi rõ nguyên văn hay diễn ý (xem mục *Về trích dẫn*).
 
 ## Mặt hồ hôm nay
 
@@ -130,18 +154,19 @@ Hình minh hoạ trung tâm lấy từ ẩn dụ "cộng hưởng" của Rosa:
 Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện lại khi cuộn lên.
 
 - **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu, nút ⋯ để sửa câu đang hiện hoặc thêm câu mới), mặt hồ với nút **Quá tải?**, thẻ **Lowkey moves** để đánh dấu nhanh, sáu ô hoạt động: Viết, Tender (bàn trộn giác quan), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
-- **Lắng**, chia ba nhóm:
+- **Lắng**, chia bốn nhóm:
   - *Khi quá tải:* Quá tải (hạ nhiệt từng bước), Bình lắng, Bầu trời.
   - *Thở và có mặt:* Hơi thở (bốn nhịp, vòng tròn phẳng), Thiền sỏi, Một phút cho mình, Trà chậm, Thiền tâm từ.
   - *Không gian lặng:* Vườn cát, Âm thanh che chắn, Chuông chánh niệm.
-- **Suy ngẫm:** Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn, cùng các phong bì đang chờ và các buổi gần đây.
+  - *Chậm lại:* Khoảng ngập ngừng, Nán lại, Vòng Ensō, Dọn một góc, Thiền ngữ.
+- **Suy ngẫm:** nhóm *Trước khi quyết định* (Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn) và nhóm *Khi gặp khó* (Vòng kiểm soát, Nhìn từ trên cao, Chuẩn bị điều tệ nhất, Chướng ngại là đường đi, Tự xét buổi tối), cùng các phong bì đang chờ và các buổi gần đây.
 - **Sổ:** hai phần **Nhật ký** (lịch tháng, xem lại từng ngày, bảy ngày qua) và **Tủ sách** (phiên đọc có tiếng mưa, trích dẫn song ngữ của từng cuốn, câu ở lại của bạn).
 - Mỗi công cụ có nút ⓘ giải thích vì sao có công cụ đó.
 - **Cài đặt:** bốn giao diện (Mực tím, Sương xanh, Editorial, Đất nung), sáng/tối/theo máy, tiếng Việt hoặc tiếng Anh, ngân sách năng lượng, hộp xoa dịu, sao lưu và khôi phục.
 
 ### Về trích dẫn
 
-Mỗi câu ghi rõ **Nguyên văn** (lời văn đã được đối chiếu với từ hai nguồn trở lên) hay **Diễn ý** (ý của tác giả, diễn đạt lại). Bản tiếng Việt do Lowkeys dịch. Khi chuyển giao diện sang tiếng Anh, chỉ còn bản gốc.
+Mỗi câu ghi rõ **Nguyên văn** (lời văn đã được đối chiếu với từ hai nguồn trở lên) hay **Diễn ý** (ý của tác giả, diễn đạt lại). Thiền ngữ ghi kèm chữ Hán, âm Hán Việt và cách đọc tiếng Nhật. Bản tiếng Việt do Lowkeys dịch. Khi chuyển giao diện sang tiếng Anh, chỉ còn bản gốc.
 
 ## Hướng phát triển tiếp
 
