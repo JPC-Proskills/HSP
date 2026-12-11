@@ -48,6 +48,14 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v3
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 3.3
+
+- Trang Hôm nay gọn hơn: nút Nền tảng (ⓘ) và Cài đặt chuyển sang thẻ **Sổ**.
+- Trên mặt hồ, cạnh nút **Quá tải?** (đã bỏ chữ SOS), mỗi ngày có một gợi ý luân phiên: Bình lắng, Hơi thở, Vườn cát, Bầu trời.
+- Mục Lắng: mỗi nhóm có một sắc icon riêng, nhẹ, theo bảng màu của từng giao diện, cả sáng và tối.
+- Hơi thở: nút chọn kiểu thở hai dòng (tên và nhịp), không còn chồng chữ trên màn hẹp.
+- Ô Tender trên trang Hôm nay đã có icon.
+
 ## Mới trong bản 3.2
 
 - **Giao diện Đất nung (Clay):** chữ serif như Editorial, màu chính cam đất `#D97757`, nền trắng và trắng ngà Pampas `#F4F3EE`, trung tính Cloudy `#B1ADA1`, accent phụ xanh dương `#6A9BCC`, accent cấp ba xanh lá `#788C5D`. Chế độ tối dùng nền đen.
@@ -123,7 +131,7 @@ Thanh điều hướng nổi, bo tròn, tự ẩn khi cuộn xuống và hiện 
 
 - **Hôm nay:** thẻ trích dẫn (vuốt để đổi câu, chạm tim để lưu, nút ⋯ để sửa câu đang hiện hoặc thêm câu mới), mặt hồ với nút **Quá tải?**, thẻ **Lowkey moves** để đánh dấu nhanh, sáu ô hoạt động: Viết, Tender (bàn trộn giác quan), Biết ơn (đèn hoa đăng, cho phép, buông), Cộng hưởng (thả sỏi xuống hồ), Hamburger (kéo thả vào bốn ô), Năng lượng (cục pin).
 - **Lắng**, chia ba nhóm:
-  - *Khi quá tải:* SOS hạ nhiệt, Bình lắng, Bầu trời.
+  - *Khi quá tải:* Quá tải (hạ nhiệt từng bước), Bình lắng, Bầu trời.
   - *Thở và có mặt:* Hơi thở (bốn nhịp, vòng tròn phẳng), Thiền sỏi, Một phút cho mình, Trà chậm, Thiền tâm từ.
   - *Không gian lặng:* Vườn cát, Âm thanh che chắn, Chuông chánh niệm.
 - **Suy ngẫm:** Sáu chiếc nón, Phòng chờ quyết định, Bản nháp nguội, Ống kính góc nhìn, cùng các phong bì đang chờ và các buổi gần đây.

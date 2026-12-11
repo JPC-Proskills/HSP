@@ -19,7 +19,7 @@
     {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ],
   "shortcuts": [
-    {"name": "Quá tải? SOS", "url": "./#sos", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}, {"name": "Viết", "url": "./#write", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Quá tải?", "url": "./#sos", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}, {"name": "Viết", "url": "./#write", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Hơi thở", "url": "./#breath", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }
