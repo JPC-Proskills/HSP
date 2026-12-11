@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.2.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.2.0`).
+Bản hiện tại: **4.3.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.3.0`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -21,6 +21,8 @@ Bản hiện tại: **4.2.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Giọng đọc:** `say(textEn)` dùng Web Speech, giọng trong `prefs.voice`, tốc độ `prefs.vrate`. Bước trong `flowV` có `en` thì được đọc, và chờ đọc xong mới chuyển. `hush()` khi đổi màn hình.
 - **Sổ:** `tlHtml()` dựng dòng thời gian, `tlReveal()` hiện dần bằng IntersectionObserver.
 - **Lưu ý thứ tự:** `ACT2/SEG2/FIELD2` khai báo giữa file; mọi `Object.assign(ACT2…)` ở cấp ngoài phải đặt sau dòng đó.
+- **Kéo thả dùng chung:** `dragTo(root,itemSel,zoneSel,onDrop)`.
+- **Dữ liệu ngày mới:** `epi`, `tide`, `savour`, `lagom`, `out`, `krog` trong từng ngày.
 - **Dữ liệu:** localStorage khoá `solang:v1`; `prefs` có `pal, mode, lang, pins, myq, qed, books, v`.
 
 ## Kiểm thử đã dùng
@@ -29,7 +31,8 @@ Bản hiện tại: **4.2.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - Quét chế độ tiếng Anh: tìm ký tự có dấu tiếng Việt trong `#view`.
 
 ## Ý tưởng đang chờ người dùng chọn
-- Theo Lenoir (Du bonheur) và Hygge: Vườn ba luống của Épicure, Góc hyggekrog, Thuỷ triều Spinoza, Nếm gấp đôi (Montaigne), Chén lagom, Cửa sổ khí trời (friluftsliv). Chi tiết ở `docs/lenoir-hygge.md`.
+- Sáu công cụ Lenoir và Hygge đã làm ở bản 4.3 (`V.epi`, `V.tide`, `V.savour`, `V.krog`, `V.lagom`, `V.window`). Ghi chú nghiên cứu ở `docs/lenoir-hygge.md`. Có thể thêm chế độ "Một việc thôi" cho Nếm gấp đôi.
+- Cần kiểm tra trên máy thật: kéo hạt giống bằng tay, giữ bấc nến, nghiêng máy làm lửa nghiêng.
 - Cần thử trên máy thật: giọng đọc (máy có giọng tiếng Anh nào), âm lượng các hiệu ứng, lướt tay trên các từ ở Gọi tên cảm xúc.
 - Công cụ có nghiên cứu: Đi dạo kinh ngạc (awe walk), Viết biểu cảm 4 ngày (Pennebaker), Hẹn giờ để lo, Quét cơ thể, Thưởng thức chậm (savoring).
 - Người dùng sẽ dùng thử rồi tinh gọn bớt công cụ.
