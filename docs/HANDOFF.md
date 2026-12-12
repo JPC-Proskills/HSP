@@ -42,3 +42,28 @@ Bản hiện tại: **4.4.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - Người dùng sẽ dùng thử rồi tinh gọn bớt công cụ.
 - Cần người dùng thử trên máy thật: kéo đá, lật thẻ trích dẫn, độ rung, thời gian tự chuyển (hiện tối thiểu 3 giây, câu dài tối đa 9 giây).
 - Nên đối chiếu chữ Hán của các bài kệ Việt Nam và Hàn Quốc trong `quotes.js` với bản in. Nên kiểm tra lại các trích dẫn nguyên văn Marcus 4.49, Enchiridion 11 và 43, Seneca thư 7.
+
+## Sở thích của người dùng (rút ra từ các phiên trước)
+- **Quy trình:** với thay đổi giao diện, đề xuất trước và chờ người dùng đồng ý rồi mới làm.
+- **Thẩm mỹ:**
+  - Nhẹ nhàng, liền mạch.
+  - Thích gradient và chuyển tiếp mềm; không thích đường viền, đường kẻ rõ hay hiệu ứng lan toả rối mắt.
+  - Thích bố cục bất đối xứng.
+  - Thích nền sáng theo bảng màu đang chọn.
+- **Máy dùng thử:** Samsung Android, điều hướng bằng cử chỉ, không có nút trên màn hình.
+- **Âm thanh:** tắt sẵn, người dùng tự bật trong từng hoạt động.
+- **Tham khảo:** người dùng thích hoạt động Finger Taichi của app Pause.
+
+## Việc vừa làm (4.4.x)
+- Thanh điều hướng cố định, rất trong.
+- Lướt trái phải để đổi tab.
+- Tiêu đề màu đặc, chỉ dải dưới chữ tan dần vào nội dung.
+- Nút toàn màn hình cho 10 hoạt động có khung.
+- Theo đom đóm: một khối gradient lớn và đậm dần, phủ kín màn hình khi xong.
+- Thẻ trích dẫn đổi câu bằng hiệu ứng mờ và nhoè.
+
+## Đang chờ phản hồi trên máy thật
+- Vị trí và độ trong của thanh điều hướng.
+- Lướt đổi tab có hay nhầm với cuộn dọc không.
+- Tốc độ vòng gradient trong Theo đom đóm (hiện khoảng 2,5 phút để phủ kín).
+- Giọng đọc tiếng Anh.
