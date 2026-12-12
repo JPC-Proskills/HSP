@@ -1090,3 +1090,14 @@ body.infs::before{content:'';position:fixed;inset:0;z-index:99;background:var(--
 .navbar{background:color-mix(in srgb,var(--surface-container-high) 32%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:none;outline:1px solid color-mix(in srgb,var(--outline-variant) 35%,transparent);outline-offset:-1px}
 /* lake card: suggestion top left, "Overwhelmed?" bottom right */
 .lake .sosbtn{top:auto;bottom:10px}
+
+/* ======== 4.4.2 ======== */
+/* nav rests hidden; a long vertical scroll brings it up */
+.navbar{transition:transform .45s var(--emph),opacity .4s}
+.navbar.hide{transform:translateY(calc(100% + 12px + var(--bot)));opacity:0;pointer-events:none}
+.fab{transition:transform .35s var(--emph),translate .45s var(--emph),box-shadow .2s}
+.fab.abovenav.low{transform:none;translate:0 56px}
+.fab.mid.abovenav.low{transform:translateX(-50%)}
+/* full screen: no frame lines at the edges */
+.jar.fsmode{border:0}
+.garden.fsmode{box-shadow:none}
