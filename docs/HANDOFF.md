@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.4.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.4.1`).
+Bản hiện tại: **4.4.2** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.4.2`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -23,7 +23,8 @@ Bản hiện tại: **4.4.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Lưu ý thứ tự:** `ACT2/SEG2/FIELD2` khai báo giữa file; mọi `Object.assign(ACT2…)` ở cấp ngoài phải đặt sau dòng đó.
 - **Kéo thả dùng chung:** `dragTo(root,itemSel,zoneSel,onDrop)`.
 - **Dữ liệu ngày mới:** `epi`, `tide`, `savour`, `lagom`, `out`, `krog` trong từng ngày.
-- **Toàn màn hình:** bảng `FST` (tên màn hình → khung). `fsMount` gắn nút, `fsEnter`/`fsExit` thêm lớp `.fsmode` và một mục lịch sử để nút Back thoát ra.
+- **Toàn màn hình:** bảng `FST` (tên màn hình → khung). `fsMount` gắn nút, `fsEnter`/`fsExit` thêm lớp `.fsmode` và một mục lịch sử để nút Back thoát ra. Không gọi `requestFullscreen` (trên Android nó tô đen vùng camera và hiện thông báo của Chrome). `fsTint()` tính màu mép trên (gradient CSS, `::after`, điểm ảnh canvas) rồi đặt vào `theme-color`, chạy lại mỗi 1,2 giây; `fsDrop` trả về `setBar`.
+- **Thanh điều hướng:** ẩn sẵn (`navHide()` trong `show()`). `navShow()` khi cuộn dọc liền mạch > max(320px, 55% màn hình) và > 450 ms; `navLater()` ẩn lại sau 4 giây.
 - **Lướt đổi tab:** khối touch trên `#view`, chỉ chạy ở 4 tab; bỏ qua `#qcard`, `canvas`, ô nhập và `[data-noswipe]`.
 - **Tiêu đề nổi:** `.topbar` đặt tuyệt đối, có mask chuyển màu ở mép dưới; `#view` đệm trên bằng `--tbh` (đặt trong `show()`).
 - **Lưu ý:** mọi `Object.assign(ACT2, …)` phải nằm trước dòng `Object.assign(ACT,ACT2)`; nếu đặt sau thì gán thẳng vào `ACT`.
@@ -42,3 +43,30 @@ Bản hiện tại: **4.4.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - Người dùng sẽ dùng thử rồi tinh gọn bớt công cụ.
 - Cần người dùng thử trên máy thật: kéo đá, lật thẻ trích dẫn, độ rung, thời gian tự chuyển (hiện tối thiểu 3 giây, câu dài tối đa 9 giây).
 - Nên đối chiếu chữ Hán của các bài kệ Việt Nam và Hàn Quốc trong `quotes.js` với bản in. Nên kiểm tra lại các trích dẫn nguyên văn Marcus 4.49, Enchiridion 11 và 43, Seneca thư 7.
+
+## Sở thích của người dùng (rút ra từ các phiên trước)
+- **Quy trình:** với thay đổi giao diện, đề xuất trước và chờ người dùng đồng ý rồi mới làm.
+- **Thẩm mỹ:**
+  - Nhẹ nhàng, liền mạch.
+  - Thích gradient và chuyển tiếp mềm; không thích đường viền, đường kẻ rõ hay hiệu ứng lan toả rối mắt.
+  - Thích bố cục bất đối xứng.
+  - Thích nền sáng theo bảng màu đang chọn.
+- **Máy dùng thử:** Samsung Android, điều hướng bằng cử chỉ, không có nút trên màn hình.
+- **Âm thanh:** tắt sẵn, người dùng tự bật trong từng hoạt động.
+- **Tham khảo:** người dùng thích hoạt động Finger Taichi của app Pause.
+
+## Việc vừa làm (4.4.x)
+- 4.4.2: toàn màn hình không dùng API hệ thống, thanh trạng thái theo màu hoạt động; thanh điều hướng ẩn sẵn, chỉ hiện khi cuộn dài.
+- Thanh điều hướng rất trong.
+- Lướt trái phải để đổi tab.
+- Tiêu đề màu đặc, chỉ dải dưới chữ tan dần vào nội dung.
+- Nút toàn màn hình cho 10 hoạt động có khung.
+- Theo đom đóm: một khối gradient lớn và đậm dần, phủ kín màn hình khi xong.
+- Thẻ trích dẫn đổi câu bằng hiệu ứng mờ và nhoè.
+
+## Đang chờ phản hồi trên máy thật
+- Thanh điều hướng ẩn sẵn: ngưỡng cuộn để hiện (hơn nửa màn hình) và 4 giây tự ẩn có vừa không.
+- Màu thanh trạng thái khi toàn màn hình có liền với hoạt động không.
+- Lướt đổi tab có hay nhầm với cuộn dọc không.
+- Tốc độ vòng gradient trong Theo đom đóm (hiện khoảng 2,5 phút để phủ kín).
+- Giọng đọc tiếng Anh.

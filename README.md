@@ -49,6 +49,18 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.4.2
+
+- **Toàn màn hình liền mạch:**
+  - Không dùng chế độ toàn màn hình của hệ thống nữa, nên không còn dải đen ở vùng camera và không còn thông báo "Vuốt xuống từ trên cùng màn hình…" của Chrome.
+  - Hoạt động phủ kín khung app, thanh trạng thái đổi theo đúng màu ở mép trên của hoạt động và cập nhật theo khi màu thay đổi (ví dụ đom đóm lan dần).
+  - Bình lắng và Vườn cát không còn viền khi phóng to.
+- **Thanh điều hướng ẩn sẵn:**
+  - Lướt trái phải để đổi tab.
+  - Thanh chỉ hiện khi cuộn dọc liền một mạch hơn nửa màn hình (khoảng nửa giây trở lên). Cuộn nhẹ thì thanh vẫn ẩn.
+  - Thanh tự ẩn sau 4 giây ngừng cuộn, trừ khi bạn đang chạm vào nó. Nút tròn hạ xuống sát đáy khi thanh ẩn.
+- **Sửa lỗi:** mở trang một ngày bằng địa chỉ không hợp lệ không còn hiện "NaN"; app mở ngày hôm nay.
+
 ## Mới trong bản 4.4.1
 
 - **Theo đom đóm:**
