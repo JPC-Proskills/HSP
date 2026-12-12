@@ -1081,3 +1081,12 @@ body.infs::before{content:'';position:fixed;inset:0;z-index:99;background:var(--
 .krogw.fsmode .krog{width:100%;height:100%;max-height:100dvh;object-fit:contain}
 .owrap.fsmode{justify-content:center;background:var(--surface);padding:24px}
 .owrap.fsmode .owin{width:min(92vw,560px)}.owrap.fsmode #garl{max-width:min(96vw,600px)}
+
+/* ======== 4.4.1 ======== */
+/* top bar: solid surface under the status bar and the title, only the strip below the title fades into the page */
+.topbar:not(.sos),.topbar.lift:not(.sos){background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;
+ -webkit-mask-image:linear-gradient(#000 calc(100% - 28px),rgba(0,0,0,.55) calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),rgba(0,0,0,.55) calc(100% - 14px),transparent)}
+/* nav: more see-through */
+.navbar{background:color-mix(in srgb,var(--surface-container-high) 32%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:none;outline:1px solid color-mix(in srgb,var(--outline-variant) 35%,transparent);outline-offset:-1px}
+/* lake card: suggestion top left, "Overwhelmed?" bottom right */
+.lake .sosbtn{top:auto;bottom:10px}

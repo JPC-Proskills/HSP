@@ -49,6 +49,16 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.4.1
+
+- **Theo đom đóm:**
+  - Chỉ còn một khối gradient dưới ngón tay. Khối lớn dần và đậm dần theo thời gian bạn đi theo, khi kín màn hình thì phủ đều màu chủ đạo.
+  - Không còn gợn sóng lan ra. Đốm sáng chỉ là một quầng mềm, không lõi, không chấm trắng.
+- **Tiêu đề:** phần dưới thanh trạng thái là màu nền đặc, trùng màu thanh trạng thái; chỉ dải dưới chữ tiêu đề tan dần vào nội dung. Màu thanh trạng thái lúc mở app với bảng Đất nung cũng đã khớp.
+- **Thẻ trích dẫn:** chạm hoặc vuốt thì câu cũ mờ đi, câu mới hiện ra nhẹ nhàng, thay cho hiệu ứng lật.
+- **Khung mặt hồ:** gợi ý hoạt động ở góc trên bên trái, "Quá tải?" ở góc dưới bên phải.
+- **Thanh điều hướng** trong hơn nữa, nhìn thấy nhiều nội dung bên dưới hơn.
+
 ## Mới trong bản 4.4
 
 - **Thanh điều hướng cố định:** luôn hiện (không tự ẩn khi cuộn), sát mép dưới hơn, thấp hơn và trong hơn một chút, có lớp mờ giống tiêu đề.
