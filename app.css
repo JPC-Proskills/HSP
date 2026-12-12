@@ -944,13 +944,13 @@ button.li:active{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
 .chw canvas{position:absolute;inset:0;width:100%;height:100%}
 .chmsg,.mdmsg{position:absolute;left:16px;right:16px;top:16px;margin:0;text-align:center;font:italic 400 16px/24px var(--serif);color:var(--on-surface-variant);opacity:0;transition:opacity .8s;pointer-events:none}
 .chmsg.on,.mdmsg.on{opacity:1}
-/* firefly: always a night field, whatever the theme */
-.ffw{position:relative;flex:1;min-height:380px;border-radius:var(--r-lg,24px);overflow:hidden;touch-action:none;background:radial-gradient(120% 90% at 50% 110%,#1d2a22 0%,#0e1512 55%,#080b0c 100%)}
+/* firefly: a light field in the palette colours */
+.ffw{position:relative;flex:1;min-height:380px;border-radius:var(--r-lg,24px);overflow:hidden;touch-action:none;background:radial-gradient(120% 90% at 50% 40%,var(--surface-container-lowest) 0%,color-mix(in srgb,var(--calm) 6%,var(--surface-container-low)) 60%,color-mix(in srgb,var(--calm) 12%,var(--surface-container)) 100%)}
 .ffw canvas{position:absolute;inset:0;width:100%;height:100%}
-.ffmsg{position:absolute;left:20px;right:20px;bottom:30px;margin:0;text-align:center;font:italic 400 16px/24px var(--serif);color:#d9e3cf;opacity:0;transition:opacity .6s;pointer-events:none}
+.ffmsg{position:absolute;left:20px;right:20px;bottom:30px;margin:0;text-align:center;font:italic 400 16px/24px var(--serif);color:var(--on-surface-variant);opacity:0;transition:opacity .6s;pointer-events:none}
 .ffmsg.on{opacity:.85}
-.ffbar{position:absolute;left:50%;bottom:14px;width:44px;height:3px;margin-left:-22px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
-.ffbar i{display:block;height:100%;background:#e8eea0;transform-origin:left;transform:scaleX(0)}
+.ffbar{position:absolute;left:50%;bottom:14px;width:44px;height:3px;margin-left:-22px;border-radius:2px;background:color-mix(in srgb,var(--outline-variant) 60%,transparent);overflow:hidden}
+.ffbar i{display:block;height:100%;background:var(--primary);transform-origin:left;transform:scaleX(0)}
 /* sand mandala */
 .mdw{position:relative;width:min(100%,420px);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;touch-action:none;background:radial-gradient(circle,color-mix(in srgb,var(--g4) 10%,var(--surface-container-low)),var(--surface-container) 70%);box-shadow:inset 0 0 0 1px var(--outline-variant)}
 .mdw canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1043,3 +1043,41 @@ button.li:active{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
 .osnow{animation:osnow 7s linear infinite}@keyframes osnow{to{transform:translate(-10px,210px)}}
 .octl{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}.octl .tf{width:100%}
 .otime{font:var(--headw,700) 44px/1 var(--head);margin:0;color:var(--primary)}
+
+/* ======== 4.4: seamless top bar, steady nav, swipe, full screen ======== */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+#app{grid-template-rows:minmax(0,1fr)}
+#app>.view{grid-row:1;grid-column:1}
+.topbar{position:absolute;left:0;right:0;top:0;z-index:5;padding-bottom:28px;pointer-events:none;box-shadow:none}
+.topbar>*{pointer-events:auto}
+.topbar:not(.sos),.topbar.lift:not(.sos){background:color-mix(in srgb,var(--surface) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:none;
+ -webkit-mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.6) calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.6) calc(100% - 14px),transparent)}
+.topbar.sos{background:linear-gradient(#1c1512 70%,transparent)}
+.view{padding-top:var(--tbh,68px)}
+/* the nav stays put: lower, slimmer, a little more see-through */
+.navbar{height:58px;bottom:calc(3px + var(--bot));background:color-mix(in srgb,var(--surface-container-high) 56%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.navbar.hide{transform:none;opacity:1}
+.view.tab{padding-bottom:84px}
+.fab.abovenav{bottom:calc(72px + var(--bot))}
+.fab.abovenav.low{transform:none}
+/* tab changes slide in the direction you moved */
+.v-sl{animation:vsl .32s var(--decel) both}.v-sr{animation:vsr .32s var(--decel) both}
+@keyframes vsl{from{opacity:0;transform:translateX(28px)}}@keyframes vsr{from{opacity:0;transform:translateX(-28px)}}
+/* "Edit" next to shortcuts: small and quiet */
+.pinhead .pinedit{height:26px;min-width:0;padding:0 8px;font-size:12px;opacity:.5}
+.pinhead .pinedit:hover,.pinhead .pinedit:active{opacity:1}
+/* full screen */
+.fsbtn{position:absolute;top:8px;right:8px;z-index:6;width:36px;height:36px;border:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--on-surface);opacity:.55;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s}
+.fsbtn .ic{width:20px;height:20px}.fsbtn:active{opacity:1}
+.ffw .fsbtn{color:var(--on-surface-variant)}
+body.infs::before{content:'';position:fixed;inset:0;z-index:99;background:var(--surface)}
+.fsmode{position:fixed!important;inset:0;z-index:100;margin:0!important;width:auto!important;height:auto!important;max-width:none!important;min-height:0!important;border-radius:0!important;aspect-ratio:auto!important}
+.fsmode .fsbtn{top:calc(12px + var(--top));right:12px;opacity:.7}
+.fsmode.fsidle .fsbtn{opacity:0}
+#mdw.fsmode,#ensow.fsmode{inset:0;margin:auto!important;width:min(94vw,94dvh)!important;height:min(94vw,94dvh)!important;border-radius:50%!important}
+#ensow.fsmode{border-radius:var(--r-lg,24px)!important}
+#mdw.fsmode .fsbtn,#ensow.fsmode .fsbtn{position:fixed}
+.krogw.fsmode{display:flex;align-items:center;justify-content:center;background:#2c231f}
+.krogw.fsmode .krog{width:100%;height:100%;max-height:100dvh;object-fit:contain}
+.owrap.fsmode{justify-content:center;background:var(--surface);padding:24px}
+.owrap.fsmode .owin{width:min(92vw,560px)}.owrap.fsmode #garl{max-width:min(96vw,600px)}

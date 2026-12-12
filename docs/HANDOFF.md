@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.3.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.3.0`).
+Bản hiện tại: **4.4.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.4.0`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -17,12 +17,16 @@ Bản hiện tại: **4.3.0** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Luồng tự chuyển:** `flowV({t,o,i,steps,vis,onStep,onDone})`, dùng cho Thiền tâm từ, Tự thương mình, Thả lỏng cơ.
 - **Xếp đá:** `V.cairn`, tải `vendor/matter.min.js` khi mở.
 - **Icon:** chuỗi `ICONS` trong `app.js` được dựng lại từ gói `@material-symbols/svg-400` (rounded) bằng một script quét tên icon trong mã. Khi thêm icon mới, cần dựng lại.
-- **Âm thanh hoạt động:** view trả về `snd:true` thì có nút loa (`sndBtn`) và `SO` là khoá hoạt động. Gọi `sfx('pluck'|'sparkle'|'whoosh'|'drop'|'knock'|'breath'|'pour'|'bell'|'done', …)`; `scrub()` cho tiếng cọ liên tục. Tắt riêng lưu ở `prefs.mute`. `bellTone` cũng tự im khi hoạt động đang tắt (trừ chuông chánh niệm).
+- **Âm thanh hoạt động:** view trả về `snd:true` thì có nút loa (`sndBtn`) và `SO` là khoá hoạt động. Gọi `sfx('pluck'|'sparkle'|'whoosh'|'drop'|'knock'|'breath'|'pour'|'bell'|'done', …)`; `scrub()` cho tiếng cọ liên tục. Âm thanh tắt sẵn; hoạt động nào được bật lưu ở `prefs.snd`. `bellTone` cũng tự im khi hoạt động đang tắt (trừ chuông chánh niệm).
 - **Giọng đọc:** `say(textEn)` dùng Web Speech, giọng trong `prefs.voice`, tốc độ `prefs.vrate`. Bước trong `flowV` có `en` thì được đọc, và chờ đọc xong mới chuyển. `hush()` khi đổi màn hình.
 - **Sổ:** `tlHtml()` dựng dòng thời gian, `tlReveal()` hiện dần bằng IntersectionObserver.
 - **Lưu ý thứ tự:** `ACT2/SEG2/FIELD2` khai báo giữa file; mọi `Object.assign(ACT2…)` ở cấp ngoài phải đặt sau dòng đó.
 - **Kéo thả dùng chung:** `dragTo(root,itemSel,zoneSel,onDrop)`.
 - **Dữ liệu ngày mới:** `epi`, `tide`, `savour`, `lagom`, `out`, `krog` trong từng ngày.
+- **Toàn màn hình:** bảng `FST` (tên màn hình → khung). `fsMount` gắn nút, `fsEnter`/`fsExit` thêm lớp `.fsmode` và một mục lịch sử để nút Back thoát ra.
+- **Lướt đổi tab:** khối touch trên `#view`, chỉ chạy ở 4 tab; bỏ qua `#qcard`, `canvas`, ô nhập và `[data-noswipe]`.
+- **Tiêu đề nổi:** `.topbar` đặt tuyệt đối, có mask chuyển màu ở mép dưới; `#view` đệm trên bằng `--tbh` (đặt trong `show()`).
+- **Lưu ý:** mọi `Object.assign(ACT2, …)` phải nằm trước dòng `Object.assign(ACT,ACT2)`; nếu đặt sau thì gán thẳng vào `ACT`.
 - **Dữ liệu:** localStorage khoá `solang:v1`; `prefs` có `pal, mode, lang, pins, myq, qed, books, v`.
 
 ## Kiểm thử đã dùng

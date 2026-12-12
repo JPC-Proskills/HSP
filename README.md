@@ -45,9 +45,37 @@ Nhật ký và bộ công cụ cân bằng dành cho người **hướng nội**
 | `fonts/` | Nunito, Lora, Be Vietnam Pro, Newsreader (latin và tiếng Việt) |
 | `vendor/matter.min.js` | Thư viện vật lý matter.js 0.20 (MIT) cho trò Xếp đá, chỉ tải khi mở trò chơi |
 
-Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4.3.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
+Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4.4.1`) để máy đã cài nhận bản mới. Bản mới sẽ hiện ở lần mở app kế tiếp.
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
+
+## Mới trong bản 4.4
+
+- **Thanh điều hướng cố định:** luôn hiện (không tự ẩn khi cuộn), sát mép dưới hơn, thấp hơn và trong hơn một chút, có lớp mờ giống tiêu đề.
+- **Lướt trái phải để chuyển trang:**
+  - Trên 4 trang chính, lướt ngang để sang Hôm nay, Lắng, Suy ngẫm, Sổ. Trang mới trượt vào theo đúng hướng.
+  - Không áp dụng bên trong các hoạt động. Trên Hôm nay, vuốt thẻ trích dẫn vẫn là lật câu.
+- **Tiêu đề liền mạch:** không còn đường gạch dưới. Khi cuộn, nội dung trượt bên dưới một lớp mờ trong suốt, mép dưới tan dần vào nội dung.
+- **Không còn thanh cuộn** ở mép phải.
+- **Chữ "Sửa"** ở Lối tắt của bạn nhỏ và mờ hơn.
+- **Âm thanh mặc định là tắt.** Bấm nút loa trong từng hoạt động để bật; app nhớ lựa chọn riêng cho từng hoạt động.
+- **Nút toàn màn hình (⛶):**
+  - Có ở góc khung của Theo đom đóm, Bình lắng, Bầu trời, Vườn cát, Xếp đá, Đàn mưa, Mandala cát, Vòng Ensō, Hyggekrog, Cửa sổ khí trời.
+  - Nút × mờ đi sau 3 giây, chạm màn hình để hiện lại. Nút Back cũng thoát ra.
+
+## Mới trong bản 4.3.2
+
+- **Theo đom đóm:** vòng tròn không còn đường viền. Màu đậm nhất ở giữa rồi nhạt dần ra mép; gợn sóng cũng là những dải màu mờ thay cho đường kẻ.
+
+## Mới trong bản 4.3.1
+
+- **Theo đom đóm làm lại:**
+  - Nền sáng theo bảng màu đang chọn; ở chế độ tối thì nền tối.
+  - Đốm sáng có viền rõ hơn.
+  - Khi bạn đặt ngón tay, một vòng tròn lớn hiện dưới ngón tay, đủ rộng để không bị ngón tay che.
+  - Càng đi theo lâu, vòng tròn càng nở rộng và thở nhẹ theo nhịp khoảng 10 giây, có những gợn sóng lan ra.
+  - Sau khoảng hai phút rưỡi, vòng tròn phủ kín màn hình. Vòng càng to thì càng dễ ở gần đốm sáng.
+  - Nhấc tay lên, vòng thu nhỏ dần; không mất phần đã đi được.
 
 ## Mới trong bản 4.3
 
