@@ -49,6 +49,16 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.3.1
+
+- **Theo đom đóm làm lại:**
+  - Nền sáng theo bảng màu đang chọn; ở chế độ tối thì nền tối.
+  - Đốm sáng có viền rõ hơn.
+  - Khi bạn đặt ngón tay, một vòng tròn lớn hiện dưới ngón tay, đủ rộng để không bị ngón tay che.
+  - Càng đi theo lâu, vòng tròn càng nở rộng và thở nhẹ theo nhịp khoảng 10 giây, có những gợn sóng lan ra.
+  - Sau khoảng hai phút rưỡi, vòng tròn phủ kín màn hình. Vòng càng to thì càng dễ ở gần đốm sáng.
+  - Nhấc tay lên, vòng thu nhỏ dần; không mất phần đã đi được.
+
 ## Mới trong bản 4.3
 
 Sáu công cụ mới, lấy cảm hứng từ cuốn *Du bonheur* của Frédéric Lenoir và tinh thần Bắc Âu.

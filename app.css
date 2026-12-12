@@ -944,13 +944,13 @@ button.li:active{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
 .chw canvas{position:absolute;inset:0;width:100%;height:100%}
 .chmsg,.mdmsg{position:absolute;left:16px;right:16px;top:16px;margin:0;text-align:center;font:italic 400 16px/24px var(--serif);color:var(--on-surface-variant);opacity:0;transition:opacity .8s;pointer-events:none}
 .chmsg.on,.mdmsg.on{opacity:1}
-/* firefly: always a night field, whatever the theme */
-.ffw{position:relative;flex:1;min-height:380px;border-radius:var(--r-lg,24px);overflow:hidden;touch-action:none;background:radial-gradient(120% 90% at 50% 110%,#1d2a22 0%,#0e1512 55%,#080b0c 100%)}
+/* firefly: a light field in the palette colours */
+.ffw{position:relative;flex:1;min-height:380px;border-radius:var(--r-lg,24px);overflow:hidden;touch-action:none;background:radial-gradient(120% 90% at 50% 40%,var(--surface-container-lowest) 0%,color-mix(in srgb,var(--calm) 6%,var(--surface-container-low)) 60%,color-mix(in srgb,var(--calm) 12%,var(--surface-container)) 100%);box-shadow:inset 0 0 0 1px var(--outline-variant)}
 .ffw canvas{position:absolute;inset:0;width:100%;height:100%}
-.ffmsg{position:absolute;left:20px;right:20px;bottom:30px;margin:0;text-align:center;font:italic 400 16px/24px var(--serif);color:#d9e3cf;opacity:0;transition:opacity .6s;pointer-events:none}
+.ffmsg{position:absolute;left:20px;right:20px;bottom:30px;margin:0;text-align:center;font:italic 400 16px/24px var(--serif);color:var(--on-surface-variant);opacity:0;transition:opacity .6s;pointer-events:none}
 .ffmsg.on{opacity:.85}
-.ffbar{position:absolute;left:50%;bottom:14px;width:44px;height:3px;margin-left:-22px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
-.ffbar i{display:block;height:100%;background:#e8eea0;transform-origin:left;transform:scaleX(0)}
+.ffbar{position:absolute;left:50%;bottom:14px;width:44px;height:3px;margin-left:-22px;border-radius:2px;background:color-mix(in srgb,var(--outline-variant) 60%,transparent);overflow:hidden}
+.ffbar i{display:block;height:100%;background:var(--primary);transform-origin:left;transform:scaleX(0)}
 /* sand mandala */
 .mdw{position:relative;width:min(100%,420px);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;touch-action:none;background:radial-gradient(circle,color-mix(in srgb,var(--g4) 10%,var(--surface-container-low)),var(--surface-container) 70%);box-shadow:inset 0 0 0 1px var(--outline-variant)}
 .mdw canvas{position:absolute;inset:0;width:100%;height:100%}
