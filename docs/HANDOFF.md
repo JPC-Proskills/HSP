@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.3.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.3.1`).
+Bản hiện tại: **4.3.2** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.3.2`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.

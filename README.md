@@ -49,6 +49,10 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.3.2
+
+- **Theo đom đóm:** vòng tròn không còn đường viền. Màu đậm nhất ở giữa rồi nhạt dần ra mép; gợn sóng cũng là những dải màu mờ thay cho đường kẻ.
+
 ## Mới trong bản 4.3.1
 
 - **Theo đom đóm làm lại:**
