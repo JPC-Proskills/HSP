@@ -1237,3 +1237,11 @@ body.bfocus .bv>:not(.stage),body.bfocus .bv .stage>.bs,body.bfocus .topbar,body
 .mixer,.fader{touch-action:none}
 #view{overflow-anchor:none}
 /* nav icons: journal first */
+
+/* ======== 4.7 ======== */
+/* focus mode for Breathing, Pebble meditation and One minute */
+.fv>*,.fv .stage>*{transition:opacity .8s ease}
+body.bfocus .fv>:not(.stage),body.bfocus .fv .stage>.bs:not(.keep),body.bfocus .fv .bend{opacity:0;pointer-events:none}
+.fv .stage.focus{position:fixed;inset:0;z-index:20;padding:0 0 6vh;justify-content:center;gap:4px}
+.pst.focus .pname{margin-top:14px}
+.mstage.focus .mq{margin-top:28px}
