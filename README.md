@@ -49,6 +49,24 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.6
+
+- **Thanh điều hướng:** Sổ lên đầu: Sổ, Hôm nay, Lắng, Suy ngẫm.
+- **Không còn giọng đọc:** chữ hướng dẫn vẫn hiện trên màn hình. Thay vào đó, mỗi hoạt động Lắng có âm thanh nền riêng, tạo ngay trên máy, không trùng nhau:
+  - Quá tải: pad ấm · Tự thương mình: piano nỉ · Bình lắng: hang động có giọt nước + glass harmonica · Bầu trời: gió + chuông gió
+  - Hơi thở: tiếng ngân "om" · Thiền sỏi: suối nhỏ + kalimba · Một phút: guitar dây nylon (buổi tối thêm dế) · Trà chậm: đàn koto
+  - Tâm từ: đàn hạc · Thả lỏng cơ: cello · Vườn cát: sáo shakuhachi · Xếp đá: sóng biển + handpan · Đàn mưa: mưa nhẹ
+  - Mandala: tanpura + tingsha · Ngập ngừng: marimba · Nán lại: hộp nhạc · Ensō: chuông xoay (singing bowl) · Dọn một góc: đàn lyre
+  - Đom đóm: không khí đêm hè lấp lánh + ếch xa · Thiền ngữ: chuông chùa xa + mõ · Hyggekrog: harmonium · Lagom: vibraphone · Cửa sổ khí trời: lá xào xạc + chim
+  - Âm thanh vẫn tắt sẵn; bật bằng nút loa của từng hoạt động. Âm thanh hiện dần trong 3 giây và dừng khi rời trang hoặc tắt màn hình.
+- **Một phút cho mình:** tối giản lại: một mặt trời, một quầng sáng mềm thở theo nhịp, một đường chân trời mảnh, màu theo bảng màu đang chọn.
+- **Cuộn trang:** nội dung hiện dần khi cuộn tới, mờ sang rõ và nhích nhẹ lên, chậm và mềm hơn.
+- **Mượt như iPhone:** chuyển trang theo đường cong kiểu iOS (vẫn nhanh như cũ); lướt đổi tab bám theo ngón tay hơn; kéo quá đầu hoặc cuối trang có hiệu ứng nảy; nút co nhẹ khi chạm.
+- **Lối tắt:** tối đa 6 hoạt động trên trang Hôm nay.
+- **Trang Hôm nay:** tiêu đề là "Hôm nay"; bỏ dòng ngày và hai nút lùi/tiến. Trang luôn là hôm nay; xem ngày cũ trong Sổ.
+- **Thiền sỏi:** vòng tròn thở to nhỏ rõ hơn hẳn (từ một nửa lên gần trọn), nhịp mềm; hình bên trong cũng phồng nhẹ theo.
+- **Tender (Bàn trộn giác quan):** chạm vào cả cột thanh trượt (kể cả nhãn và khoảng trống bên cạnh) đều kéo được thanh, trang không còn cuộn theo nên 5 thanh đứng yên.
+
 ## Mới trong bản 4.5
 
 - **Không phóng to màn hình:** chụm hai ngón hay chạm đúp không còn phóng to giao diện.
