@@ -49,6 +49,31 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.5
+
+- **Không phóng to màn hình:** chụm hai ngón hay chạm đúp không còn phóng to giao diện.
+- **Hơi thở:**
+  - Mô tả dưới bốn nhịp thở gọn lại còn 1 đến 2 dòng. Phần trích nghiên cứu Stanford chuyển vào nút ⓘ.
+  - Bấm Bắt đầu thì mọi thứ khác mờ dần và ẩn đi. Chỉ còn vòng tròn thở ở giữa màn hình và lời dẫn bên dưới.
+  - Chạm vào vòng tròn để tạm dừng; mọi thứ hiện lại, có nút Tiếp tục và "Kết thúc và lưu". Chạm vòng tròn lần nữa để thở tiếp.
+- **Thiền sỏi:**
+  - Bỏ hai bát sỏi. Lướt vòng tròn qua lại để chọn Hoa, Núi, Nước tĩnh, Không gian; chạm vào để thở.
+  - Bốn hình vẽ lại theo lối thuỷ mặc: sen, dãy núi trong sương, trăng trên mặt nước, vòng ensō giữa các vì sao.
+  - Bốn chấm nhỏ cho biết viên nào đã thở xong. Xong một viên, vòng tròn tự lướt sang viên kế tiếp.
+- **Một phút cho mình:**
+  - Hai cảnh tự đổi theo giờ: bình minh (4 giờ đến 14 giờ) và hoàng hôn (từ 14 giờ).
+  - Không còn khối cam có viền: quầng sáng là một gradient mềm quanh mặt trời, phồng lên rồi thu lại theo nhịp thở (hít 4 giây, thở 6 giây).
+  - Bình minh: mặt trời vàng nhạt nhô lên khỏi mặt nước, trời sáng dần, có đôi chim bay. Hoàng hôn: mặt trời cam lặn dần, trời tím lại, vài ngôi sao hiện ra.
+  - Mặt nước nhấp nhô và có vệt sáng phản chiếu.
+- **Lướt đổi tab:** Hôm nay vẫn là trang chủ. Sổ nằm bên trái Hôm nay; Lắng và Suy ngẫm ở bên phải. Lướt tiếp từ Suy ngẫm sẽ quay về Hôm nay.
+- **Sổ:** mọi chấm đều nhỏ. Ngày càng nhiều điều thì chấm càng đậm. Những ngày lặng hiện thành chấm mờ có ghi ngày (từ 4 ngày lặng trở lên thì gộp lại một dòng).
+- **Clay:** nền bớt ấm, ngả xám hơn một chút.
+- **Cộng hưởng:** "Sách & việc" đổi thành "Sự vật" (Things), không còn bị dấu tick đè lên chữ.
+- **Bầu trời:** cảnh theo giờ trong ngày: bình minh, ban ngày, hoàng hôn; đêm khuya có trăng sáng và nhiều sao, mây chuyển màu xanh đêm.
+- **Đàn mưa:** mặt nước nhấp nhô thành nhiều lớp sóng. Giọt mưa rơi xuống làm mặt nước trũng nhẹ rồi dội lại.
+- **Thanh điều hướng:** luôn hiện ở đáy các trang chính, bo tròn hẳn thành hình viên thuốc.
+- **Thanh cử chỉ Android:** nền trang dùng đúng màu của trang, nên Chrome tô dải dưới cùng (chỗ thanh cử chỉ) cùng màu với app. Khi xem toàn màn hình, dải này lấy màu ở mép dưới của hoạt động.
+
 ## Mới trong bản 4.4.2
 
 - **Toàn màn hình liền mạch:**
