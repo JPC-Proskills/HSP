@@ -49,6 +49,17 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.7
+
+- **Chế độ tập trung cho Thiền sỏi và Một phút cho mình** (giống Hơi thở):
+  - Thiền sỏi: chạm vòng tròn để bắt đầu thì tiêu đề, hướng dẫn mờ đi; chỉ còn vòng tròn, tên viên sỏi, lời dẫn và số hơi thở ở giữa màn hình. Thở xong một viên thì mọi thứ hiện lại để lướt chọn viên khác. Chạm vòng tròn khi đang thở để dừng.
+  - Một phút: bấm Bắt đầu thì chỉ còn mặt trời, câu hỏi và ba chấm. Chạm vào cảnh để dừng; hết một phút thì mọi thứ tự hiện lại.
+- **Tự vào toàn màn hình khi bắt đầu:** chạm lần đầu vào khung hoạt động là phóng to luôn, không cần bấm nút.
+  - Bầu trời (chạm mây), Đàn mưa (thả giọt), Theo đom đóm, Hyggekrog, Cửa sổ khí trời: cú chạm đầu vẫn có tác dụng như thường.
+  - Bình lắng, Vườn cát, Xếp đá, Mandala cát, Ensō: cú chạm đầu chỉ mở toàn màn hình, để nét vẽ hay viên đá không bị lệch khi khung lớn lên.
+  - Thoát ra bằng nút ✕ hoặc nút Back; trong lần mở đó app không tự phóng to lại.
+- **Một phút:** quầng sáng không còn bị cắt cạnh.
+
 ## Mới trong bản 4.6.1
 
 - Icon Sổ trên thanh điều hướng đổi thành quyển sách mở (phương án A). Ba icon còn lại giữ nguyên.

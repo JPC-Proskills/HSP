@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.6.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.6.1`).
+Bản hiện tại: **4.7** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.7`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -56,7 +56,11 @@ Bản hiện tại: **4.6.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Âm thanh:** tắt sẵn, người dùng tự bật trong từng hoạt động.
 - **Tham khảo:** người dùng thích hoạt động Finger Taichi của app Pause.
 
-## Việc vừa làm (4.6)
+## Việc vừa làm (4.7)
+- `focusMode(on, stage, els)` dùng chung cho Hơi thở (`brFocus`), Thiền sỏi (`pebFocus`, `pebCancel`), Một phút (`minFocus`). View có lớp `fv`; `.stage.focus` cố định giữa màn hình; phần tử `.bs.keep` không bị ẩn.
+- `AUTOFS` (trong khối toàn màn hình): `pass` = cú chạm đầu mở toàn màn hình và vẫn chạy tiếp; `eat` = chỉ mở toàn màn hình. Gắn trong `fsMount`, mỗi lần vào trang chỉ tự mở một lần.
+
+## Việc đã làm (4.6)
 - Bỏ giọng đọc: `say/sayNow/hush` còn tên nhưng không đọc gì; phần Cài đặt chỉ còn mô tả âm thanh.
 - **Âm thanh nền:** `AMBR` (công thức từng nhạc cụ/tiếng thiên nhiên), `AMBOF` (hoạt động → lớp âm), `ambStart(n)` gọi ở cuối `show()` khi loa của hoạt động bật, `ambStop()` khi đổi trang, tắt loa hoặc ẩn app. Thêm hoạt động Lắng mới thì thêm một dòng vào `AMBOF`, tránh trùng nhạc cụ.
 - `TABS` đặt Sổ đầu tiên. `PINMAX=6`.
