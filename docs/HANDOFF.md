@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.5** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.5`).
+Bản hiện tại: **4.6.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.6.1`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -18,7 +18,7 @@ Bản hiện tại: **4.5** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là
 - **Xếp đá:** `V.cairn`, tải `vendor/matter.min.js` khi mở.
 - **Icon:** chuỗi `ICONS` trong `app.js` được dựng lại từ gói `@material-symbols/svg-400` (rounded) bằng một script quét tên icon trong mã. Khi thêm icon mới, cần dựng lại.
 - **Âm thanh hoạt động:** view trả về `snd:true` thì có nút loa (`sndBtn`) và `SO` là khoá hoạt động. Gọi `sfx('pluck'|'sparkle'|'whoosh'|'drop'|'knock'|'breath'|'pour'|'bell'|'done', …)`; `scrub()` cho tiếng cọ liên tục. Âm thanh tắt sẵn; hoạt động nào được bật lưu ở `prefs.snd`. `bellTone` cũng tự im khi hoạt động đang tắt (trừ chuông chánh niệm).
-- **Giọng đọc:** `say(textEn)` dùng Web Speech, giọng trong `prefs.voice`, tốc độ `prefs.vrate`. Bước trong `flowV` có `en` thì được đọc, và chờ đọc xong mới chuyển. `hush()` khi đổi màn hình.
+- **Giọng đọc:** đã bỏ từ 4.6 (người dùng muốn âm thanh nền thay giọng đọc). Không thêm lại.
 - **Sổ:** `tlHtml()` dựng dòng thời gian, `tlReveal()` hiện dần bằng IntersectionObserver.
 - **Lưu ý thứ tự:** `ACT2/SEG2/FIELD2` khai báo giữa file; mọi `Object.assign(ACT2…)` ở cấp ngoài phải đặt sau dòng đó.
 - **Kéo thả dùng chung:** `dragTo(root,itemSel,zoneSel,onDrop)`.
@@ -39,7 +39,7 @@ Bản hiện tại: **4.5** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là
 ## Ý tưởng đang chờ người dùng chọn
 - Sáu công cụ Lenoir và Hygge đã làm ở bản 4.3 (`V.epi`, `V.tide`, `V.savour`, `V.krog`, `V.lagom`, `V.window`). Ghi chú nghiên cứu ở `docs/lenoir-hygge.md`. Có thể thêm chế độ "Một việc thôi" cho Nếm gấp đôi.
 - Cần kiểm tra trên máy thật: kéo hạt giống bằng tay, giữ bấc nến, nghiêng máy làm lửa nghiêng.
-- Cần thử trên máy thật: giọng đọc (máy có giọng tiếng Anh nào), âm lượng các hiệu ứng, lướt tay trên các từ ở Gọi tên cảm xúc.
+- Cần thử trên máy thật: âm lượng âm thanh nền và các hiệu ứng, lướt tay trên các từ ở Gọi tên cảm xúc.
 - Công cụ có nghiên cứu: Đi dạo kinh ngạc (awe walk), Viết biểu cảm 4 ngày (Pennebaker), Hẹn giờ để lo, Quét cơ thể, Thưởng thức chậm (savoring).
 - Người dùng sẽ dùng thử rồi tinh gọn bớt công cụ.
 - Cần người dùng thử trên máy thật: kéo đá, lật thẻ trích dẫn, độ rung, thời gian tự chuyển (hiện tối thiểu 3 giây, câu dài tối đa 9 giây).
@@ -56,7 +56,18 @@ Bản hiện tại: **4.5** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là
 - **Âm thanh:** tắt sẵn, người dùng tự bật trong từng hoạt động.
 - **Tham khảo:** người dùng thích hoạt động Finger Taichi của app Pause.
 
-## Việc vừa làm (4.5)
+## Việc vừa làm (4.6)
+- Bỏ giọng đọc: `say/sayNow/hush` còn tên nhưng không đọc gì; phần Cài đặt chỉ còn mô tả âm thanh.
+- **Âm thanh nền:** `AMBR` (công thức từng nhạc cụ/tiếng thiên nhiên), `AMBOF` (hoạt động → lớp âm), `ambStart(n)` gọi ở cuối `show()` khi loa của hoạt động bật, `ambStop()` khi đổi trang, tắt loa hoặc ẩn app. Thêm hoạt động Lắng mới thì thêm một dòng vào `AMBOF`, tránh trùng nhạc cụ.
+- `TABS` đặt Sổ đầu tiên. `PINMAX=6`.
+- Trang Hôm nay luôn đặt `cur=todayKey()`; các thao tác `dprev/dnext/dtoday` không còn nút gọi.
+- `reveal(vw)`: lớp `.rv` → `.rv.in` qua IntersectionObserver, chỉ ở trang không phải `full`.
+- Nảy khi kéo quá mép: thuộc tính `translate` trên `#view` (không đụng `transform` của lướt tab).
+- Bàn trộn: sự kiện gắn vào cả `.fader`, `touch-action:none`.
+- Một phút: `dawnSvg()` tối giản, màu `--dsc` theo bảng màu.
+- Icon thanh điều hướng: người dùng chọn `menu_book` cho Sổ (4.6.1), giữ nguyên Hôm nay `center_focus_weak`, Lắng `airwave`, Suy ngẫm `lightbulb`. Các bộ đã xem trước: A `menu_book, wb_twilight, spa, emoji_objects`; B `ink_pen, light_mode, self_improvement, psychology`; C `book, today, air, neurology`. Khi đổi cần dựng lại chuỗi `ICONS` từ `@material-symbols/svg-400` (rounded, có bản `-fill`).
+
+## Việc đã làm (4.5)
 - Tắt phóng to (viewport `user-scalable=no`, `touch-action:pan-x pan-y`, chặn `gesturestart`).
 - Hơi thở: chế độ tập trung (`brFocus`, `brPause`, `brResume`; lớp `body.bfocus`, `.stage.focus`).
 - Thiền sỏi: một vòng tròn lướt chọn (`pebSwipe`, `PB.sel`), hình `PIMG` mới.

@@ -1199,3 +1199,41 @@ body.bfocus .bv>:not(.stage),body.bfocus .bv .stage>.bs,body.bfocus .topbar,body
 
 /* rain chimes: the water is drawn on the canvas now, so the frame is only sky */
 .chw{background:linear-gradient(180deg,color-mix(in srgb,var(--calm) 12%,var(--surface-container-low)),color-mix(in srgb,var(--calm) 5%,var(--surface)) 64%,color-mix(in srgb,var(--calm) 8%,var(--surface)))}
+
+/* ======== 4.6 ======== */
+/* one minute: minimal, in the palette's own colours */
+.dawn{--dsc:var(--hot)}
+.dawn.rise{--dsc:color-mix(in srgb,var(--hot) 55%,#eebd5c)}
+.dawn .dsun{fill:var(--dsc)}
+.dglow{fill:url(#dglw)}
+.dhz{stroke:var(--outline-variant);stroke-width:1.2;fill:none}
+.dhz2{stroke:var(--outline-variant);stroke-width:1;fill:none;opacity:.6}
+:root[data-mode=dark] .dawn{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]) .dawn{opacity:1}}
+
+/* soft reveal on scroll */
+.rv{opacity:0;transform:translateY(18px) scale(.988);transition:opacity .85s cubic-bezier(.25,.6,.3,1),transform .95s cubic-bezier(.2,.7,.25,1)}
+.rv.in{opacity:1;transform:none}
+#view .stag>*{animation:none}
+/* page changes with an iOS-like curve: quick, never abrupt */
+:root{--ios:cubic-bezier(.32,.72,0,1)}
+.v-fwd{animation:vfwd .38s var(--ios) both}
+.v-back{animation:vback .38s var(--ios) both}
+@keyframes vfwd{from{opacity:0;transform:translateX(56px)}}
+@keyframes vback{from{opacity:0;transform:translateX(-40px)}}
+.v-sl{animation:vsl .36s var(--ios) both}.v-sr{animation:vsr .36s var(--ios) both}
+@keyframes vsl{from{opacity:0;transform:translateX(60px)}}@keyframes vsr{from{opacity:0;transform:translateX(-60px)}}
+/* a gentle press on everything you can tap */
+.btn,.icb,.pin,.li,.chip,.nb,.snd,.readcard,.mvhead,.pchip,.seg button{transition:transform .22s var(--ios),background-color .25s,opacity .25s,box-shadow .2s}
+.btn:active,.icb:active,.pin:active,.li:active,.chip:active,.snd:active,.readcard:active,.pchip:active{transform:scale(.97)}
+.nb:active .pill{transform:scale(.92);transition:transform .18s var(--ios)}
+.view{scroll-behavior:auto}
+/* pebbles: a clearly breathing circle */
+.pring{transform:scale(.52);transition-timing-function:cubic-bezier(.37,0,.63,1)!important}
+.pring.in{transform:scale(1.1)}
+.pimg{transition:opacity .8s,transform 5s cubic-bezier(.37,0,.63,1)}
+.pstage:has(.pring.in) .pimg.on{transform:scale(1.08)}
+/* sensory mixer: the faders own the touch, so the page never scrolls under them */
+.mixer,.fader{touch-action:none}
+#view{overflow-anchor:none}
+/* nav icons: journal first */
