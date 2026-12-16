@@ -49,6 +49,10 @@ Khi sửa mã, hãy tăng giá trị `CACHE` trong `sw.js` (ví dụ `lowkeys-v4
 
 **Icon launcher:** những vòng sóng trên mặt hồ tĩnh, có một chấm hồng sen là một khoảnh khắc cộng hưởng. Hình này cũng chính là "Mặt hồ hôm nay" ở màn hình chính.
 
+## Mới trong bản 4.6.1
+
+- Icon Sổ trên thanh điều hướng đổi thành quyển sách mở (phương án A). Ba icon còn lại giữ nguyên.
+
 ## Mới trong bản 4.6
 
 - **Thanh điều hướng:** Sổ lên đầu: Sổ, Hôm nay, Lắng, Suy ngẫm.

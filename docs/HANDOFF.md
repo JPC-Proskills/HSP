@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.6** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.6`).
+Bản hiện tại: **4.6.1** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.6.1`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -65,7 +65,7 @@ Bản hiện tại: **4.6** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là
 - Nảy khi kéo quá mép: thuộc tính `translate` trên `#view` (không đụng `transform` của lướt tab).
 - Bàn trộn: sự kiện gắn vào cả `.fader`, `touch-action:none`.
 - Một phút: `dawnSvg()` tối giản, màu `--dsc` theo bảng màu.
-- Bản xem trước 3 bộ icon thanh điều hướng (chờ người dùng chọn): A `menu_book, wb_twilight, spa, emoji_objects`; B `ink_pen, light_mode, self_improvement, psychology`; C `book, today, air, neurology`. Khi đổi cần dựng lại chuỗi `ICONS` từ `@material-symbols/svg-400` (rounded, có bản `-fill`).
+- Icon thanh điều hướng: người dùng chọn `menu_book` cho Sổ (4.6.1), giữ nguyên Hôm nay `center_focus_weak`, Lắng `airwave`, Suy ngẫm `lightbulb`. Các bộ đã xem trước: A `menu_book, wb_twilight, spa, emoji_objects`; B `ink_pen, light_mode, self_improvement, psychology`; C `book, today, air, neurology`. Khi đổi cần dựng lại chuỗi `ICONS` từ `@material-symbols/svg-400` (rounded, có bản `-fill`).
 
 ## Việc đã làm (4.5)
 - Tắt phóng to (viewport `user-scalable=no`, `touch-action:pan-x pan-y`, chặn `gesturestart`).
