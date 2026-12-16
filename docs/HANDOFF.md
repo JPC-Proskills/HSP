@@ -1,6 +1,6 @@
 # Ghi chú bàn giao (cho phiên làm việc tiếp theo)
 
-Bản hiện tại: **4.4.2** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.4.2`).
+Bản hiện tại: **4.5** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` là `lowkeys-v4.5`).
 
 ## Cách làm việc đã thống nhất
 - Trả lời người dùng bằng tiếng Việt. Không tự tạo pull request; người dùng tự mở PR.
@@ -24,8 +24,9 @@ Bản hiện tại: **4.4.2** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Kéo thả dùng chung:** `dragTo(root,itemSel,zoneSel,onDrop)`.
 - **Dữ liệu ngày mới:** `epi`, `tide`, `savour`, `lagom`, `out`, `krog` trong từng ngày.
 - **Toàn màn hình:** bảng `FST` (tên màn hình → khung). `fsMount` gắn nút, `fsEnter`/`fsExit` thêm lớp `.fsmode` và một mục lịch sử để nút Back thoát ra. Không gọi `requestFullscreen` (trên Android nó tô đen vùng camera và hiện thông báo của Chrome). `fsTint()` tính màu mép trên (gradient CSS, `::after`, điểm ảnh canvas) rồi đặt vào `theme-color`, chạy lại mỗi 1,2 giây; `fsDrop` trả về `setBar`.
-- **Thanh điều hướng:** ẩn sẵn (`navHide()` trong `show()`). `navShow()` khi cuộn dọc liền mạch > max(320px, 55% màn hình) và > 450 ms; `navLater()` ẩn lại sau 4 giây.
-- **Lướt đổi tab:** khối touch trên `#view`, chỉ chạy ở 4 tab; bỏ qua `#qcard`, `canvas`, ô nhập và `[data-noswipe]`.
+- **Thanh điều hướng:** từ 4.5 luôn hiện ở các tab, hình viên thuốc (CSS khối 4.5 ghi đè `.navbar.hide`). Các hàm `navHide/navShow` còn lại nhưng không còn được gọi khi cuộn.
+- **Màu dải thanh cử chỉ Android:** `sysBg(c)` đặt `--sysbg`, là nền `html/body` trên điện thoại. `setBar` gọi nó; `fsTint` đặt màu mép dưới của hoạt động khi toàn màn hình.
+- **Lướt đổi tab:** khối touch trên `#view`, chỉ chạy ở 4 tab; bỏ qua `#qcard`, `canvas`, ô nhập và `[data-noswipe]`. Hướng đi theo `SWMAP` (Sổ ở trái Hôm nay; Hôm nay → Lắng → Suy ngẫm → Hôm nay). `TPOS` quyết định hướng trượt khi bấm thanh điều hướng.
 - **Tiêu đề nổi:** `.topbar` đặt tuyệt đối, có mask chuyển màu ở mép dưới; `#view` đệm trên bằng `--tbh` (đặt trong `show()`).
 - **Lưu ý:** mọi `Object.assign(ACT2, …)` phải nằm trước dòng `Object.assign(ACT,ACT2)`; nếu đặt sau thì gán thẳng vào `ACT`.
 - **Dữ liệu:** localStorage khoá `solang:v1`; `prefs` có `pal, mode, lang, pins, myq, qed, books, v`.
@@ -55,7 +56,16 @@ Bản hiện tại: **4.4.2** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - **Âm thanh:** tắt sẵn, người dùng tự bật trong từng hoạt động.
 - **Tham khảo:** người dùng thích hoạt động Finger Taichi của app Pause.
 
-## Việc vừa làm (4.4.x)
+## Việc vừa làm (4.5)
+- Tắt phóng to (viewport `user-scalable=no`, `touch-action:pan-x pan-y`, chặn `gesturestart`).
+- Hơi thở: chế độ tập trung (`brFocus`, `brPause`, `brResume`; lớp `body.bfocus`, `.stage.focus`).
+- Thiền sỏi: một vòng tròn lướt chọn (`pebSwipe`, `PB.sel`), hình `PIMG` mới.
+- Một phút: `dawnSvg()` vẽ cảnh bình minh hoặc hoàng hôn theo `dawnMode()`.
+- Bầu trời: `skyPhase()` trả về lớp `s-dawn`, `s-day`, `s-dusk`, `s-night`. Không dùng tên lớp `dawn` trần vì trùng với cảnh Một phút.
+- Đàn mưa: `surf(x)` là mặt nước nhấp nhô, `S.bumps` là chỗ trũng khi giọt mưa rơi.
+- Sổ: chấm cố định 10px, độ đậm `--op`; ngày lặng là `.tlquiet`.
+
+## Việc đã làm (4.4.x)
 - 4.4.2: toàn màn hình không dùng API hệ thống, thanh trạng thái theo màu hoạt động; thanh điều hướng ẩn sẵn, chỉ hiện khi cuộn dài.
 - Thanh điều hướng rất trong.
 - Lướt trái phải để đổi tab.
@@ -65,6 +75,9 @@ Bản hiện tại: **4.4.2** (`VERSION` trong `app.js`, `CACHE` trong `sw.js` l
 - Thẻ trích dẫn đổi câu bằng hiệu ứng mờ và nhoè.
 
 ## Đang chờ phản hồi trên máy thật
+- 4.5: dải thanh cử chỉ trên Samsung S25 có cùng màu với app chưa (cần cài lại hoặc mở lại app).
+- 4.5: lướt vòng tròn Thiền sỏi; chạm vòng tròn Hơi thở để tạm dừng.
+- 4.5: giờ đổi cảnh bình minh/hoàng hôn (hiện 4 giờ và 14 giờ).
 - Thanh điều hướng ẩn sẵn: ngưỡng cuộn để hiện (hơn nửa màn hình) và 4 giây tự ẩn có vừa không.
 - Màu thanh trạng thái khi toàn màn hình có liền với hoạt động không.
 - Lướt đổi tab có hay nhầm với cuộn dọc không.

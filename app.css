@@ -18,7 +18,7 @@
 --head:"Newsreader","Lora",Georgia,serif;--headw:600}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--surface-dim);color:var(--on-surface);font:400 16px/24px var(--body);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-text-size-adjust:100%;transition:background .4s}
+body{background:var(--surface-dim);color:var(--on-surface);font:400 16px/24px var(--body);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;transition:background .4s}
 input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -565,15 +565,15 @@ button.li:active{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
 .soshint{color:#cbb9a6;opacity:.75;margin:0}
 /* Clay: editorial type, clay / cloudy / pampas */
 :root[data-pal=clay]{--primary:light-dark(#d97757,#e48a6c);--on-primary:light-dark(#ffffff,#1f0c05);--primary-container:light-dark(#f6e3da,#4d2618);--on-primary-container:light-dark(#4a1d0e,#f8dccf);
- --secondary:light-dark(#6b675d,#c9c5ba);--on-secondary:light-dark(#ffffff,#2a2823);--secondary-container:light-dark(#e9e7e0,#34322d);--on-secondary-container:light-dark(#1f1e1a,#ecebe5);
+ --secondary:light-dark(#6b675d,#c9c5ba);--on-secondary:light-dark(#ffffff,#2a2823);--secondary-container:light-dark(#e8e7e2,#343330);--on-secondary-container:light-dark(#1f1e1a,#ecebe5);
  --tertiary:light-dark(#4f7fae,#9dbfe0);--on-tertiary:light-dark(#ffffff,#0f2a44);--tertiary-container:light-dark(#dde8f3,#22405d);--on-tertiary-container:light-dark(#0f2a44,#dbe8f5);
- --error:light-dark(#b3261e,#f2b8b5);--on-surface:light-dark(#000000,#f4f3ee);--on-surface-variant:light-dark(#57544c,#b1ada1);--outline:light-dark(#8e8a7f,#8a867b);--outline-variant:light-dark(#d8d5cc,#3a3833);
+ --error:light-dark(#b3261e,#f2b8b5);--on-surface:light-dark(#000000,#f4f3ee);--on-surface-variant:light-dark(#57544c,#b1ada1);--outline:light-dark(#8e8a7f,#8a867b);--outline-variant:light-dark(#d7d5cf,#3a3935);
  --inverse-surface:light-dark(#1f1e1b,#f4f3ee);--inverse-on-surface:light-dark(#f4f3ee,#1f1e1b);--scrim:#000;
- --surface:light-dark(#faf8f3,#0f0e0c);--surface-container-lowest:light-dark(#fdfcf9,#0a0908);--surface-container-low:light-dark(#f5f3ec,#161512);--surface-container:light-dark(#efece4,#1c1b18);
- --surface-container-high:light-dark(#e9e6dd,#252320);--surface-container-highest:light-dark(#e1ddd3,#2f2d29);--surface-dim:light-dark(#e7e4db,#0f0e0c);
+ --surface:light-dark(#f8f7f4,#0f0f0e);--surface-container-lowest:light-dark(#fcfbfa,#0a0a09);--surface-container-low:light-dark(#f3f2ee,#161614);--surface-container:light-dark(#edebe6,#1c1c1a);
+ --surface-container-high:light-dark(#e7e5df,#252422);--surface-container-highest:light-dark(#dfdcd5,#2f2e2b);--surface-dim:light-dark(#e5e3dd,#0f0f0e);
  --calm:light-dark(#6a9bcc,#9dbfe0);--hot:light-dark(#d97757,#e48a6c);--hotc:light-dark(#f6e3da,#4d2618);--onhotc:light-dark(#4a1d0e,#f8dccf);--green:light-dark(#788c5d,#a7b98d);
  --head:"Newsreader","Lora",Georgia,serif;--headw:600;
- --sky1:light-dark(#9cbfe0,#0b1521);--sky2:light-dark(#f4f3ee,#22252b);--hazec:light-dark(#d9d6cd,#141414);--cloudc:light-dark(#ffffff,#45464c)}
+ --sky1:light-dark(#9cbfe0,#0b1521);--sky2:light-dark(#f3f2ef,#22252b);--hazec:light-dark(#d9d6cd,#141414);--cloudc:light-dark(#ffffff,#45464c)}
 :root[data-pal=clay] .theme[aria-pressed=true]{border-color:var(--primary)}
 .badge.u{background:var(--tertiary-container);color:var(--on-tertiary-container)}
 .quote.hid>p{opacity:.55}
@@ -800,14 +800,9 @@ button.li:active{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
 /* one minute: sunrise */
 .mstage{padding-bottom:8px}
 .dawn{width:min(90vw,360px);height:auto;overflow:hidden}
-.dglow{fill:var(--hot);opacity:0;transition:opacity 60s linear}
-.dsun{fill:var(--hot);transition:transform 60s cubic-bezier(.3,.1,.4,1),fill 2s;opacity:.9}
 .dhill{fill:var(--surface-container-high)}
 .dhill2{fill:var(--surface-container-highest)}
 .dline{fill:none;stroke:var(--outline-variant);stroke-width:1.5}
-.dawn.up .dsun{transform:translateY(-82px)}
-.dawn.up .dglow{opacity:.14}
-.dawn.done .dsun{animation:sunglow 3s ease-in-out infinite}
 @keyframes sunglow{50%{opacity:.7}}
 .mdots{display:flex;gap:8px;justify-content:center;margin-top:4px}
 .mdots i{width:7px;height:7px;border-radius:50%;background:var(--surface-container-highest);transition:background .5s,transform .5s var(--emph)}
@@ -1101,3 +1096,106 @@ body.infs::before{content:'';position:fixed;inset:0;z-index:99;background:var(--
 /* full screen: no frame lines at the edges */
 .jar.fsmode{border:0}
 .garden.fsmode{box-shadow:none}
+
+/* ======== 4.5 ======== */
+/* the strip under the gesture bar takes the page colour (Chrome on Android samples the page background) */
+@media (max-width:559px){html,body{background:var(--sysbg,var(--surface))}}
+/* nav: always there on the main pages, a soft pill resting at the bottom */
+.navbar,.navbar.hide{left:18px;right:18px;height:60px;bottom:calc(8px + var(--bot));border-radius:999px;transform:none;opacity:1;pointer-events:auto;padding:0 6px;
+ background:color-mix(in srgb,var(--surface-container-high) 70%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);outline:0;box-shadow:0 6px 22px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.04)}
+.nb .pill,.nb .pill::before{border-radius:999px}
+.view.tab{padding-bottom:calc(92px + var(--bot))}
+.fab.abovenav,.fab.abovenav.low{bottom:calc(80px + var(--bot));translate:none}
+.fab.mid.abovenav,.fab.mid.abovenav.low{transform:translateX(-50%)}
+
+/* breathing: short descriptions, and a focus mode with only the circle and its words */
+.bdesc{margin:12px 4px 0;font-size:14px;line-height:20px;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bv .orb{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--primary) 70%,#fff) 0%,var(--primary) 62%,color-mix(in srgb,var(--primary) 85%,#000) 100%)}
+.bv .orbw{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bv>*,.bv .stage>.bs,.bv .bend{transition:opacity .8s ease}
+.topbar{transition:background .25s,opacity .8s ease}
+.view.bv~.fab{transition:opacity .8s ease,transform .35s var(--emph),box-shadow .2s}
+body.bfocus .bv>:not(.stage),body.bfocus .bv .stage>.bs,body.bfocus .topbar,body.bfocus .fab{opacity:0;pointer-events:none}
+.bv .stage.focus{position:fixed;inset:0;z-index:20;padding:0 0 6vh;justify-content:center;gap:4px}
+.bv .stage.focus .gatha{margin-top:36px}
+.bend{margin-top:4px}
+
+/* pebbles: one circle, slide to choose */
+.pstage{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;--pc:var(--primary)}
+.pring{--pc:var(--primary);background:radial-gradient(circle,color-mix(in srgb,var(--pc) 20%,var(--surface)) 0%,color-mix(in srgb,var(--pc) 10%,var(--surface)) 55%,color-mix(in srgb,var(--pc) 0%,var(--surface)) 71%);transform:scale(.78)}
+.pring.in{transform:scale(1.04)}
+.pimg{width:56%}
+.pimg.done{opacity:.45}
+.pname{margin:6px 0 0;font:500 13px/18px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--on-surface-variant)}
+.pdots{display:flex;gap:7px;justify-content:center;margin:6px 0 0}
+.pdots i{width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--on-surface-variant) 22%,transparent);transition:width .4s var(--emph),background .4s}
+.pdots i.ok{background:color-mix(in srgb,var(--pc) 70%,transparent)}
+.pdots i.cur{width:18px;background:var(--pc)}
+.pst .gatha{margin-top:14px}
+
+/* one minute: sunrise or sunset, a borderless glow that breathes */
+.dawn{width:min(96vw,390px);overflow:hidden}
+.dawn .dsun{fill:url(#dsn)}
+.dmv{transition:transform 60s cubic-bezier(.3,.1,.4,1)}
+.dawn.rise.up .dmv{transform:translateY(-64px)}
+.dawn.set.up .dmv{transform:translateY(66px)}
+.dglow{transform-box:fill-box;transform-origin:center;animation:dbreathe 10s ease-in-out infinite;opacity:1;fill:url(#dglw)}
+@keyframes dbreathe{0%,100%{transform:scale(.8);opacity:.7}40%{transform:scale(1.14);opacity:1}}
+.dsun{opacity:1;transition:none}
+.dawn.done .dsun{animation:none}
+.dshade{fill:#4a4070;opacity:0;transition:opacity 60s linear}
+.dawn.rise .dshade{opacity:.14}.dawn.rise.up .dshade{opacity:0}
+.dawn.set.up .dshade{opacity:.24}
+.dref{transition:opacity 60s linear;opacity:.35}
+.dawn.rise.up .dref{opacity:.9}.dawn.set .dref{opacity:.85}.dawn.set.up .dref{opacity:.15}
+.dref rect{fill:#fff;opacity:.7;animation:dshim 3.2s ease-in-out infinite alternate}
+.dref rect:nth-child(2){animation-delay:-1.1s}.dref rect:nth-child(3){animation-delay:-2s}.dref rect:nth-child(4){animation-delay:-.6s}
+@keyframes dshim{from{opacity:.25;transform:translateX(-2px)}to{opacity:.8;transform:translateX(2px)}}
+.dwave{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.1;animation:dwave 16s linear infinite}
+.dwave.w2{stroke-opacity:.4;animation-duration:24s;animation-direction:reverse}
+.dwave.w3{stroke-opacity:.3;animation-duration:34s}
+@keyframes dwave{to{transform:translateX(70px)}}
+.dstar{fill:#fff;opacity:0;transition:opacity 8s}
+.dawn.set.up .dstar,.dawn.set.done .dstar{opacity:.9}
+.dbird path{fill:none;stroke:#7a7890;stroke-width:1;stroke-linecap:round}
+.dbird{opacity:0;transition:opacity 10s 25s,transform 50s linear 20s}
+.dawn.rise.up .dbird,.dawn.rise.done .dbird{opacity:.7;transform:translate(60px,-10px)}
+:root[data-mode=dark] .dawn{opacity:.62}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]) .dawn{opacity:.62}}
+@media (prefers-reduced-motion:reduce){.dglow,.dwave,.dref rect{animation:none}.dmv,.dshade,.dref{transition-duration:.3s}}
+
+/* journal: every dot small; deeper colour for fuller days, faint dots for quiet days */
+.tldot b{width:10px;height:10px;opacity:var(--op,1)}
+.tlday.now.blank .tldot b{background:color-mix(in srgb,var(--outline) 45%,transparent);box-shadow:0 0 0 4px var(--surface)}
+.tlday.now .tldot::after{width:20px;height:20px;margin:-10px 0 0 -10px}
+.tlquiet,.tlgap{position:relative;display:flex;align-items:center;min-height:30px;padding-left:calc(var(--x) * 2 + 14px);opacity:0}
+.tlquiet i,.tlgap i{position:absolute;left:calc(var(--x) - 3.5px);width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--outline) 35%,var(--surface));box-shadow:0 0 0 4px var(--surface)}
+.tlquiet span{font:400 12.5px/16px var(--body);color:var(--on-surface-variant);opacity:.6}
+.tlgap::before{display:none}
+.tlquiet.in{animation:tlin .9s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.tlquiet{opacity:1}}
+
+/* open sky follows the clock */
+.moon{position:absolute;right:16%;top:11%;width:46px;height:46px;border-radius:50%;z-index:0;display:none;opacity:.35;transition:opacity 2.5s,box-shadow 2.5s;
+ background:radial-gradient(circle at 38% 36%,#fffdf3 0%,#f1ecdc 55%,#ddd6c2 100%)}
+.sky.s-night .moon{opacity:.6}
+.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:rgba(170,160,135,.22)}
+.moon::before{width:9px;height:9px;left:24%;top:52%}.moon::after{width:6px;height:6px;left:58%;top:28%}
+.sky.s-dawn{--sky1:light-dark(#c4bedf,#2b2b4a);--sky2:light-dark(#f8dcc6,#6d5058);--hazec:light-dark(#e3d8d4,#2a2430);--cloudc:light-dark(#fffaf6,#5a5266);--cloudt:light-dark(#5e5060,#e9e3ea)}
+.sky.s-dawn .sun{right:auto;left:16%;top:auto;bottom:14%;background:#ffe6b8}
+.sky.s-dawn.clear .sun{box-shadow:0 0 80px 30px rgba(255,205,160,.7)}
+.sky.s-dusk{--sky1:light-dark(#8e87ba,#241f3e);--sky2:light-dark(#f3b690,#6c4238);--hazec:light-dark(#cdb6b6,#2a2026);--cloudc:light-dark(#fdf0ea,#5b4c58);--cloudt:light-dark(#5b4752,#f0e4e4)}
+.sky.s-dusk .sun{top:auto;bottom:12%;right:18%;background:#ffc590;width:60px;height:60px}
+.sky.s-dusk.clear .sun{box-shadow:0 0 90px 34px rgba(255,150,105,.6)}
+.sky.s-night{--sky1:#0d142c;--sky2:#2b3557;--hazec:#191e2d;--cloudc:#475070;--cloudt:#e3e6f0}
+.sky.s-night .sun{display:none}.sky.s-night .moon{display:block}
+.sky.s-night.clear .moon{opacity:1;box-shadow:0 0 60px 18px rgba(240,236,215,.28)}
+.sky.s-night .stars i{background:#fff;opacity:.45}
+.sky.s-night.clear .stars i{opacity:.95}
+.sky.s-night .skymsg{color:#e6e8ee}
+.sky.s-night .cloud svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.3))}
+.sky.s-dawn .stars i,.sky.s-dusk .stars i{background:#fff;opacity:0}
+.sky.s-dusk.clear .stars i{opacity:.55}
+
+/* rain chimes: the water is drawn on the canvas now, so the frame is only sky */
+.chw{background:linear-gradient(180deg,color-mix(in srgb,var(--calm) 12%,var(--surface-container-low)),color-mix(in srgb,var(--calm) 5%,var(--surface)) 64%,color-mix(in srgb,var(--calm) 8%,var(--surface)))}
